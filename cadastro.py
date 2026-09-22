@@ -1,7 +1,8 @@
-# Sistema de Cadastro de Pessoas - versao 2
-# Refatoracao da analise de pessoa
+"""Sistema de cadastro de pessoas com análise de dados cadastrais."""
+
 
 def exibir_menu():
+    """Exibe o menu principal e retorna a opção escolhida."""
     print("=========================")
     print(" CADASTRO DE PESSOAS")
     print("=========================")
@@ -15,6 +16,7 @@ def exibir_menu():
 
 
 def cadastrar_pessoa(nomes, idades, emails):
+    """Cadastra uma pessoa nas listas informadas."""
     nome = input("Informe o nome: ")
     nomes.append(nome)
 
@@ -31,6 +33,7 @@ def cadastrar_pessoa(nomes, idades, emails):
 
 
 def exibir_pessoa(nomes, idades, emails, pos):
+    """Exibe os dados da pessoa localizada na posição informada."""
     print("Nome: " + nomes[pos])
     print("Idade: " + str(idades[pos]))
     print("E-mail: " + emails[pos])
@@ -42,6 +45,7 @@ def exibir_pessoa(nomes, idades, emails, pos):
 
 
 def buscar_pessoa(nomes, nome_procurado):
+    """Busca uma pessoa pelo nome e retorna sua posição ou -1."""
     pos = 0
 
     while pos < len(nomes):
@@ -53,52 +57,53 @@ def buscar_pessoa(nomes, nome_procurado):
 
 
 def classificar_faixa_etaria(idade):
+    """Classifica a faixa etária de acordo com a idade."""
     if idade < 12:
         return "Crianca"
-    elif idade < 18:
+    if idade < 18:
         return "Adolescente"
-    elif idade < 30:
+    if idade < 30:
         return "Adulto jovem"
-    elif idade < 60:
+    if idade < 60:
         return "Adulto"
-    else:
-        return "Idoso"
+    return "Idoso"
 
 
 def avaliar_email(email):
+    """Avalia se o e-mail está ausente, inválido ou utilizável."""
     if email == "":
         return "ausente"
-    elif "@" not in email:
+    if "@" not in email:
         return "invalido"
-    else:
-        return "utilizavel"
+    return "utilizavel"
 
 
 def identificar_provedor(email):
+    """Identifica o provedor do endereço de e-mail."""
     if email.endswith("@gmail.com"):
         return "Gmail"
-    elif email.endswith("@outlook.com"):
+    if email.endswith("@outlook.com"):
         return "Outlook"
-    elif email.endswith("@hotmail.com"):
+    if email.endswith("@hotmail.com"):
         return "Hotmail"
-    elif email.endswith("@utfpr.edu.br"):
+    if email.endswith("@utfpr.edu.br"):
         return "UTFPR"
-    else:
-        return "Outro"
+    return "Outro"
 
 
 def definir_condicao_contato(idade, email):
+    """Define a condição de contato com base na idade e no e-mail."""
     if idade >= 18 and email != "":
         return "Cadastro apto para contato"
-    elif idade >= 18 and email == "":
+    if idade >= 18 and email == "":
         return "Maior de idade sem contato"
-    elif idade < 18 and email != "":
+    if idade < 18 and email != "":
         return "Menor de idade com contato"
-    else:
-        return "Menor de idade sem contato"
+    return "Menor de idade sem contato"
 
 
 def analisar_pessoa(nomes, idades, emails):
+    """Analisa faixa etária, e-mail e condição de contato de uma pessoa."""
     procurado = input("Nome para analisar: ")
     pos = buscar_pessoa(nomes, procurado)
 
@@ -127,6 +132,7 @@ def analisar_pessoa(nomes, idades, emails):
 
 
 def consultar_pessoa(nomes, idades, emails):
+    """Consulta uma pessoa cadastrada pelo nome."""
     procurado = input("Nome para consultar: ")
     pos = buscar_pessoa(nomes, procurado)
 
@@ -137,6 +143,7 @@ def consultar_pessoa(nomes, idades, emails):
 
 
 def alterar_pessoa(nomes, idades, emails):
+    """Altera os dados de uma pessoa cadastrada."""
     procurado = input("Nome para alterar: ")
     pos = buscar_pessoa(nomes, procurado)
 
@@ -152,6 +159,7 @@ def alterar_pessoa(nomes, idades, emails):
 
 
 def listar_pessoas(nomes, idades, emails):
+    """Lista todas as pessoas cadastradas."""
     if len(nomes) == 0:
         print("Nenhuma pessoa cadastrada")
     else:
@@ -165,35 +173,34 @@ def listar_pessoas(nomes, idades, emails):
         print("Total: " + str(len(nomes)))
 
 
-nomes = []
-idades = []
-emails = []
+def main():
+    """Executa o menu principal do sistema."""
+    nomes = []
+    idades = []
+    emails = []
 
-op = 0
+    op = 0
 
-while op != 6:
+    while op != 6:
+        op = exibir_menu()
 
-    op = exibir_menu()
+        if op == 1:
+            cadastrar_pessoa(nomes, idades, emails)
+        elif op == 2:
+            consultar_pessoa(nomes, idades, emails)
+        elif op == 3:
+            alterar_pessoa(nomes, idades, emails)
+        elif op == 4:
+            listar_pessoas(nomes, idades, emails)
+        elif op == 5:
+            analisar_pessoa(nomes, idades, emails)
+        elif op == 6:
+            print("Saindo...")
+        else:
+            print("Opcao invalida")
 
-    if op == 1:
-        cadastrar_pessoa(nomes, idades, emails)
+    print("Fim do programa")
 
-    elif op == 2:
-        consultar_pessoa(nomes, idades, emails)
 
-    elif op == 3:
-        alterar_pessoa(nomes, idades, emails)
-
-    elif op == 4:
-        listar_pessoas(nomes, idades, emails)
-
-    elif op == 5:
-        analisar_pessoa(nomes, idades, emails)
-
-    elif op == 6:
-        print("Saindo...")
-
-    else:
-        print("Opcao invalida")
-
-print("Fim do programa")
+if __name__ == "__main__":
+    main()
