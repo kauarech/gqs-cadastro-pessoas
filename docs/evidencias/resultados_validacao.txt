@@ -39,3 +39,15 @@ end-of-file-fixer: passou
 check-added-large-files: passou
 pylint: passou
 pytest: passou
+
+Escopos PyLint documentados em 30/11/2026:
+- 8.44/10: resultado inicial historico para a arvore `src` incluindo o modulo
+  legado, informado como obtido na analise inicial. A saida original nao esta
+  preservada no repositorio.
+- 9.77/10: avaliacao inicial dos modulos ativos; apontamentos C0304 de newline
+  final em tres modulos.
+- 10.00/10: avaliacao final dos mesmos modulos ativos.
+- 9.35/10: reexecucao atual de `python -m pylint src --rcfile=.pylintrc
+  --ignore-patterns=^$`, que forcou a inclusao de `cadastro_legado.py`.
+  Apontamentos do legado e duplicacao de codigo permaneceram; essa nota nao
+  substitui a medicao historica de 8.44/10.

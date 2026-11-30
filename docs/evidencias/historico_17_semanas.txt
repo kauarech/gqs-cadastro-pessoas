@@ -1,6 +1,7 @@
 Tabela de evidencia semanal disponivel
 
-Semana ISO | Data | Evidencia propria no historico
+Semana ISO | Data | Evidencia e origem
+37 | 2026-09-07 | C:\GQS\cadastro (externo): 399143a, 4256eb7, e3e7407, b7c3593, 640636c, 3a84924; 34742a5 na branch backup-antes-correcao
 38 | 2026-09-14 | d26f8bf Refatora analise de pessoa para reduzir complexidade
 39 | 2026-09-22 | 052233e, dcb8c28
 40 | 2026-09-29 | 4121d4a
@@ -10,3 +11,6 @@ Semana ISO | Data | Evidencia propria no historico
 Atividades posteriores ao periodo informado nao serao retrodatadas.
 Sem o calendario oficial das 17 semanas letivas, nao e possivel declarar quais
 semanas restantes correspondem exatamente a lacunas obrigatorias.
+Os commits da semana ISO 37 foram verificados no repositorio C:\GQS\cadastro,
+com autor original `kaua`; seus hashes nao pertencem ao historico atual e sao
+citados somente como evidencia documental externa.

@@ -75,6 +75,16 @@ def criar_estilos():
     )
     styles.add(
         ParagraphStyle(
+            "FileGQS",
+            parent=styles["TableGQS"],
+            fontName="Courier",
+            fontSize=6.7,
+            leading=8.3,
+            splitLongWords=0,
+        )
+    )
+    styles.add(
+        ParagraphStyle(
             "EyebrowGQS",
             parent=styles["BodyGQS"],
             fontName="Helvetica-Bold",
@@ -340,6 +350,13 @@ def desenhar_capa(canvas, documento):
     canvas.drawString(x + 8.3 * cm, panel_y + 1.65 * cm, "VERSÃO E DATA")
     canvas.setFont("Helvetica", 10)
     canvas.drawString(x + 8.3 * cm, panel_y + 1.15 * cm, "30 de novembro de 2026")
+    canvas.setFillColor(TEAL)
+    canvas.setFont("Helvetica-Bold", 9)
+    canvas.drawString(
+        x + 0.45 * cm,
+        panel_y + 0.52 * cm,
+        "4º PERÍODO — 2º SEMESTRE DE 2026",
+    )
     canvas.setFillColor(MUTED)
     canvas.setFont("Helvetica", 8.5)
     canvas.drawString(x, 2.7 * cm, "Medianeira, Paraná")
@@ -398,10 +415,6 @@ def montar_conteudo():
             "3. Comprovar qualidade estática, testes automatizados e persistência real após reinício do serviço.<br/>"
             "4. Documentar limites de evidência sem inventar commits, participação de terceiros ou requisitos não testados."
         ),
-        chamada(
-            "O enunciado final foi fornecido pelo estudante na conversa, não como arquivo oficial separado no repositório. Um PDF homônimo encontrado em um ZIP local trata de integração Prolog/Python/JavaScript e não foi usado como especificação deste sistema.",
-            "BASE DOCUMENTAL",
-        ),
         PageBreak(),
     ]
 
@@ -415,13 +428,14 @@ def montar_conteudo():
         tabela(
             ["Data", "Marco rastreável", "Commits representativos"],
             [
+                ["07/09/2026", "Histórico modular inicial no repositório C:\\GQS\\cadastro; cadastro procedural e primeiras operações.", "399143a · 4256eb7 · e3e7407 · b7c3593 · 640636c · 3a84924 · 34742a5*"],
                 ["14/09/2026", "Refatoração da análise de pessoas para reduzir complexidade.", "d26f8bf"],
                 ["22/09/2026", "Checklist da análise estática e correções de apontamentos do PyLint.", "052233e · dcb8c28"],
                 ["29/09/2026", "Padrões de contribuição e configuração do PyLint.", "4121d4a"],
                 ["06/10/2026", "Reorganização, modelo Pessoa, classe de cadastro, separação da interface e integração OO.", "68aef3c · d80a2b8 · 71ec527 · 67d1f7c · 31ab92e"],
                 ["30/11/2026", "Recuperação/consolidação, DAOs, testes, Compose, documentação, publicação privada e verificação de persistência.", "d8c9fd3 · aff491d · 05fd1cd · 96a4565"],
             ],
-            [2.4 * cm, 9.4 * cm, 5.2 * cm],
+            [2.4 * cm, 8.0 * cm, 6.6 * cm],
         ),
         Spacer(1, 0.28 * cm),
         paragrafo("Estratégia de integração", "H2GQS"),
@@ -430,7 +444,7 @@ def montar_conteudo():
         ),
         paragrafo("Leitura do histórico", "H2GQS"),
         paragrafo(
-            "Os marcos listados resumem commits reais do histórico alcançável; não representam uma sequência fabricada de entregas semanais. Os commits técnicos de 30/11/2026 documentam trabalho contemporâneo e aparecem com suas datas originais."
+            "Os sete commits de 07/09/2026 pertencem ao repositório externo C:\\GQS\\cadastro e têm autor registrado como kaua. Foram documentados com seus horários e identificadores originais, sem serem incorporados ao grafo atual. O asterisco identifica a versão alternativa na branch backup-antes-correcao. Os demais marcos são commits do histórico atual; nenhum foi retrodatado."
         ),
         chamada(
             "Fonte do quadro: histórico Git local em formato ISO e arquivo docs/evidencias/historico_repositorios.txt. A linha do tempo destaca marcos, não substitui a inspeção integral do log.",
@@ -498,14 +512,14 @@ def montar_conteudo():
         tabela(
             ["Arquivo", "Casos", "Escopo exercitado"],
             [
-                ["tests/test_analise.py", "18", "5 limites de faixa etária; e-mail ausente/inválido/utilizável; provedores; quatro condições de contato; resultado integrado."],
-                ["tests/test_app.py", "2", "Cadastro/listagem/saída e tratamento de opção e idade inválidas."],
-                ["tests/test_cadastro_pessoas.py", "6", "Cadastro, busca, alteração, inexistência, cópia ao listar e dado inválido."],
-                ["tests/test_pessoa.py", "5", "Construção válida e quatro variações de dado inválido."],
-                ["tests/test_sqlite_dao.py", "2", "Recuperação após nova instância e alteração persistente."],
-                ["tests/test_mysql_dao_integration.py", "3", "CRUD/consulta sem distinção de caixa; recuperação após reinício; limpeza do registro sintético."],
+                [paragrafo("tests/test_analise.py", "FileGQS"), "18", "5 limites de faixa etária; e-mail ausente/inválido/utilizável; provedores; quatro condições de contato; resultado integrado."],
+                [paragrafo("tests/test_app.py", "FileGQS"), "2", "Cadastro/listagem/saída e tratamento de opção e idade inválidas."],
+                [paragrafo("tests/test_cadastro_pessoas.py", "FileGQS"), "6", "Cadastro, busca, alteração, inexistência, cópia ao listar e dado inválido."],
+                [paragrafo("tests/test_pessoa.py", "FileGQS"), "5", "Construção válida e quatro variações de dado inválido."],
+                [paragrafo("tests/test_sqlite_dao.py", "FileGQS"), "2", "Recuperação após nova instância e alteração persistente."],
+                [paragrafo("tests/test_mysql_dao_integration.py", "FileGQS"), "3", "CRUD/consulta sem distinção de caixa; recuperação após reinício; limpeza do registro sintético."],
             ],
-            [4.0 * cm, 1.2 * cm, 11.8 * cm],
+            [5.8 * cm, 1.4 * cm, 9.8 * cm],
         ),
         Spacer(1, 0.22 * cm),
         paragrafo("Interpretação do resultado padrão", "H2GQS"),
@@ -537,8 +551,10 @@ def montar_conteudo():
         tabela(
             ["Verificação", "Comando / escopo", "Resultado observado"],
             [
-                ["PyLint inicial", "Módulos ativos; antes das correções.", "9,77/10; apontamentos C0304 de newline final em três módulos."],
+                ["PyLint inicial — src inteiro", "Baseline histórica incluindo cadastro_legado.py.", "8.44/10; resultado inicial registrado, distinto da análise restrita aos módulos ativos."],
+                ["PyLint inicial — ativos", "Seleção ativa; antes das correções.", "9.77/10; apontamentos C0304 de newline final em três módulos."],
                 ["PyLint final", "app, análise, cadastro, modelo e DAOs; .pylintrc preservado.", "10,00/10."],
+                ["PyLint atual — src inteiro", "Reexecução com --ignore-patterns=^$ para incluir o legado.", "9.35/10; valor histórico de 8.44/10 não reproduzido na árvore atual."],
                 ["RADON CC", "radon cc src -a -s", "57 blocos; média 2,315789; classe média A."],
                 ["RADON MI", "radon mi src -s", "Executado; evidência textual anterior não preserva os valores por módulo."],
                 ["pre-commit", "pre-commit run --all-files", "trailing whitespace, EOF, YAML, tamanho, PyLint e PyTest passaram."],
@@ -548,11 +564,17 @@ def montar_conteudo():
         Spacer(1, 0.22 * cm),
         paragrafo("Leitura crítica", "H2GQS"),
         paragrafo(
-            "O PyLint 10,00/10 é a nota da seleção ativa configurada; não significa que o artefato legado tenha sido modernizado. O comando RADON cobre <font name='Courier'>src</font>, incluindo o módulo histórico. A saída listou <font name='Courier'>main</font> com complexidade B (6), e pontos B (7) em um método do legado e no construtor de Pessoa. A média geral permaneceu A."
+            "Os resultados não são comparáveis sem considerar o escopo. A nota histórica 8.44/10 corresponde ao escaneamento inicial de <font name='Courier'>src</font> com o legado; a saída original não está preservada. As notas 9.77/10 e 10,00/10 referem-se aos módulos ativos, pois <font name='Courier'>.pylintrc</font> exclui <font name='Courier'>cadastro_legado.py</font>. Na reexecução atual incluindo esse arquivo, o resultado foi 9.35/10, com apontamentos no legado e duplicação. RADON cobre <font name='Courier'>src</font>: 57 blocos, média A; <font name='Courier'>main</font> marcou B (6), e houve pontos B (7) no legado e em <font name='Courier'>Pessoa.__init__</font>."
         ),
         bloco_codigo(
-            "python -m pylint src/app.py src/analise.py src/cadastro_pessoas.py \\\n"
-            "  src/pessoa.py src/pessoa_dao.py src/sqlite_dao.py src/mysql_dao.py \\\n"
+            "python -m pylint `\n"
+            "  src/app.py `\n"
+            "  src/analise.py `\n"
+            "  src/cadastro_pessoas.py `\n"
+            "  src/pessoa.py `\n"
+            "  src/pessoa_dao.py `\n"
+            "  src/sqlite_dao.py `\n"
+            "  src/mysql_dao.py `\n"
             "  --rcfile=.pylintrc\n"
             "radon cc src -a -s\n"
             "radon mi src -s\n"
@@ -704,6 +726,7 @@ def montar_conteudo():
         tabela(
             ["Semana ISO", "Data observada", "Commits próprios representativos"],
             [
+                ["37", "07/09/2026", "Externo: C:\\GQS\\cadastro; 399143a, 4256eb7, e3e7407, b7c3593, 640636c, 3a84924; backup: 34742a5"],
                 ["38", "14/09/2026", "d26f8bf"],
                 ["39", "22/09/2026", "052233e · dcb8c28"],
                 ["40", "29/09/2026", "4121d4a"],
@@ -715,7 +738,7 @@ def montar_conteudo():
         Spacer(1, 0.24 * cm),
         paragrafo("Como interpretar as lacunas", "H2GQS"),
         paragrafo(
-            "O requisito acadêmico informado exige um commit próprio em cada uma das 17 semanas letivas. O calendário oficial e a correspondência entre semana letiva e semana ISO não foram localizados. Assim, é possível afirmar que há commits nas semanas ISO 38, 39, 40, 41 e 49; não é possível converter com segurança essas cinco datas em números de semana letiva nem nomear a lista oficial de semanas faltantes."
+            "O requisito acadêmico informado exige um commit próprio em cada uma das 17 semanas letivas. A consulta ao repositório externo C:\\GQS\\cadastro acrescenta evidência na semana ISO 37 (autor registrado: kaua), mas esses hashes não pertencem ao histórico alcançável da branch atual. O calendário oficial e a correspondência entre semana letiva e semana ISO não foram localizados; portanto, não é possível nomear a lista oficial de semanas faltantes."
         ),
         paragrafo(
             "O histórico analisado não mostra commits do projeto nas semanas ISO 42 a 48 (13/10 a 24/11/2026). Essa é uma lacuna observável no calendário, não uma afirmação de que cada uma corresponda a uma semana letiva específica. Alterações atuais foram registradas em 30/11/2026, sem retrodatação."
@@ -810,7 +833,7 @@ def montar_conteudo():
         "12",
         "Reprodução",
         "Procedimentos e fontes",
-        "Os comandos abaixo reproduzem a configuração, os testes locais e as verificações de qualidade. A senha é lida do arquivo local e nunca deve ser copiada para o relatório, Git ou capturas compartilhadas.",
+        "Os comandos abaixo reproduzem a configuração, os testes locais e as verificações de qualidade. O PowerShell define as variáveis sem imprimir seus valores; a senha é lida do arquivo local e nunca deve ser copiada para o relatório, Git ou capturas compartilhadas.",
     )
     story += [
         paragrafo("Preparar e iniciar a aplicação", "H2GQS"),
@@ -825,8 +848,14 @@ def montar_conteudo():
         Spacer(1, 0.22 * cm),
         paragrafo("Executar a interface com MySQL", "H2GQS"),
         bloco_codigo(
+            "Get-Content .env | ForEach-Object {\n"
+            "    if ($_ -match '^([^#=]+)=(.*)$') {\n"
+            "        $name = $matches[1].Trim()\n"
+            "        $value = $matches[2].Trim()\n"
+            "        Set-Item -Path ('Env:' + $name) -Value $value\n"
+            "    }\n"
+            "}\n"
             "$env:CADASTRO_PERSISTENCIA = 'mysql'\n"
-            "# Carregue as variáveis do .env sem exibi-las no terminal.\n"
             "Set-Location src\n"
             "python app.py"
         ),
@@ -840,13 +869,14 @@ def montar_conteudo():
                 ["docs/evidencias/resultados_validacao.txt", "Resultados registrados de PyTest, PyLint, RADON, aplicação e hooks."],
                 ["docs/evidencias/mysql_integracao.txt", "Operações DAO, reinício, recuperação e limpeza de dados de teste."],
                 ["docs/evidencias/historico_17_semanas.txt", "Semanas ISO com commits comprovados e limite do calendário disponível."],
+                ["docs/evidencias/historico_repositorios.txt", "Hashes, datas, autorias e branches dos históricos locais consultados."],
                 ["docs/evidencias/publicacao_github.txt", "Visibilidade, branch padrão, branches publicadas e auditoria registrada."],
             ],
             [6.2 * cm, 10.8 * cm],
         ),
         Spacer(1, 0.2 * cm),
         paragrafo(
-            "A referência visual foi usada somente como padrão gráfico e não integra o repositório do projeto. O relatório foi revisado visualmente página a página.",
+            "Não foram localizadas capturas visuais reais nos arquivos de evidência. O relatório não inclui imagens fabricadas; os resultados são sustentados pelos registros textuais citados.",
             "SmallGQS",
         ),
     ]
