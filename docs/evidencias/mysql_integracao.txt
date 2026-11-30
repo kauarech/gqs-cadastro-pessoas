@@ -1,0 +1,32 @@
+Data: 2026-11-30
+Servidor: MySQL Community Server 8.4.13
+Cliente: mysql-connector-python
+Servico: atividade_refatoracao_kaua-mysql-1
+Volume: atividade_refatoracao_kaua_cadastro_mysql_data
+
+1. `docker compose up -d` iniciou o serviço `mysql`.
+2. O log confirmou `ready for connections`, database `cadastro` e execucao
+   de `infra/init.sql`.
+3. `tests/test_mysql_dao_integration.py::test_mysql_crud_and_case_insensitive_lookup`
+   passou:
+   - criou registro usando CadastroPessoas(MySQLPessoaDAO);
+   - consultou sem diferenciar caixa;
+   - alterou nome, idade e e-mail;
+   - confirmou consulta dos valores alterados;
+   - confirmou consulta de pessoa inexistente;
+   - confirmou registro retornado na listagem.
+4. O container foi reiniciado via `docker compose restart mysql`, sem remover
+   container ou volume.
+5. `test_mysql_record_survives_container_restart` passou e recuperou o registro
+   alterado pelo DAO apos o restart.
+6. `test_mysql_cleanup_integration_probe` removeu apenas esse registro sintetico.
+7. Uma execucao interativa do `src/app.py` com `CADASTRO_PERSISTENCIA=mysql`
+   percorreu cadastrar, consultar, alterar, listar, analisar e sair; todas as
+   respostas esperadas foram observadas.
+8. O registro sintetico da execucao interativa foi removido por DELETE
+   parametrizado. Nenhum outro registro foi alterado.
+9. As credenciais locais foram rotacionadas; o ciclo CRUD, restart e recuperacao
+   foi repetido com as novas credenciais.
+
+Os valores de credenciais nao sao armazenados nesta evidencia. `.env` permanece
+local e ignorado pelo Git.

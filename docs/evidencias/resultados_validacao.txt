@@ -2,33 +2,36 @@ Data: 2026-11-30
 Python: 3.14.7
 
 pytest:
-33 items collected
+36 items collected
 33 passed
+3 skipped (MySQL integration is opt-in in the default suite)
 
 pylint modulos ativos:
 10.00/10
 
 radon:
-Average complexity: A (2.3035714285714284)
+Average complexity: A (2.3157894736842106)
 
 sistema:
 Entrada 6 encerrou o programa com a mensagem "Programa encerrado."
 
 docker:
-Docker Desktop 4.100.1 instalado em 2026-11-30.
-Docker CLI 29.9.3 instalado.
-Docker Compose v5.7.1 instalado.
-Virtual Machine Platform confirmado habilitado.
-Subsistema do Windows para Linux confirmado habilitado.
-Hypervisor do Windows detectado.
-O daemon Docker continua indisponivel: request returned 500
-Internal Server Error para dockerDesktopLinuxEngine.
-Nao foi possivel iniciar o Compose nem o container MySQL nesta maquina.
-docker compose config: valido.
-Win32_Processor: VirtualizationFirmwareEnabled=True,
-VMMonitorModeExtensions=False, SecondLevelAddressTranslationExtensions=False.
-Docker Desktop registrou supportsVirtualization=false e "no virtualization available".
-Nenhum servico MySQL local foi encontrado.
+Docker Engine: 29.9.3, ativo.
+Docker Compose: v5.7.1, config validada.
+MySQL: 8.4.13, ativo no container `atividade_refatoracao_kaua-mysql-1`.
+Porta publicada: 3306.
+Volume persistente: `atividade_refatoracao_kaua_cadastro_mysql_data`.
+Compose criou container/rede/volume; inventario anterior estava vazio.
+
+Integracao MySQL:
+1 teste de CRUD aprovado (cadastro, busca case-insensitive, alteracao, consulta,
+listagem e registro inexistente).
+Container reiniciado sem remover volume.
+1 teste de leitura apos restart aprovado.
+1 teste de limpeza do unico registro sintetico aprovado.
+Teste interativo de `app.py` via MySQL: cadastrar, consultar, alterar, listar,
+analisar e encerrar; todas as acoes foram observadas. Registro de teste removido.
+CRUD e persistencia apos restart repetidos com as credenciais rotacionadas.
 
 pre-commit:
 trailing-whitespace: passou

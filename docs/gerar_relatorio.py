@@ -47,10 +47,15 @@ def gerar():
             styles["Normal"],
         ),
         Paragraph("3. Resultados de qualidade", styles["Heading1"]),
-        Paragraph("PyTest: 33 testes aprovados.", styles["Normal"]),
+        Paragraph(
+            "PyTest padrao: 33 aprovados; 3 testes de integracao MySQL ignorados "
+            "por padrao. Execucao real: CRUD, recuperacao apos restart e limpeza "
+            "passaram.",
+            styles["Normal"],
+        ),
         Paragraph("PyLint dos modulos ativos: 10.00/10.", styles["Normal"]),
         Paragraph(
-            "RADON: complexidade media A (2.303571); o bloco main permanece B "
+            "RADON: complexidade media A (2.315789); o bloco main permanece B "
             "por concentrar o controle do menu.",
             styles["Normal"],
         ),
@@ -58,22 +63,20 @@ def gerar():
         Paragraph("4. Persistencia", styles["Heading1"]),
         Paragraph(
             "SQLite foi validado por testes de cadastro, alteracao e recuperacao "
-            "em banco temporario. O MySQL foi implementado por DAO parametrizado "
-            "e Compose.",
+            "em banco temporario. MySQL 8.4.13 iniciou por Compose; o DAO real "
+            "passou em cadastro, consulta case-insensitive, alteracao, listagem, "
+            "consulta inexistente e recuperacao apos reinicio do container. O "
+            "app.py percorreu cadastro, consulta, alteracao, listagem, analise "
+            "e encerramento usando MySQL.",
             styles["Normal"],
         ),
         Paragraph("5. Docker", styles["Heading1"]),
         Paragraph(
-            "Docker Desktop 4.100.1, Docker CLI 29.9.3 e Compose v5.7.1 foram "
-            "instalados. VMP e WSL foram habilitados e o hipervisor foi detectado.",
-            styles["Normal"],
-        ),
-        Paragraph(
-            "docker compose config passou. O processador exposto ao Windows "
-            "reporta VMMonitorModeExtensions e SecondLevelAddressTranslation "
-            "indisponiveis; o Docker registra supportsVirtualization=false e a "
-            "pipe dockerDesktopLinuxEngine retorna HTTP 500. O container MySQL "
-            "e a persistencia apos reinicio nao possuem evidencia real.",
+            "Apos instalacao manual do WSL 3.0.5.0 pelo usuario e reinicio, Docker "
+            "Engine 29.9.3 iniciou. Docker Compose v5.7.1 validou e iniciou "
+            "MySQL 8.4.13. O CRUD real do sistema foi testado; o container foi "
+            "reiniciado sem remover o volume e o registro alterado foi "
+            "recuperado. Credenciais locais foram rotacionadas e retestadas.",
             styles["Normal"],
         ),
         Paragraph("6. Historico e limites", styles["Heading1"]),
@@ -102,8 +105,9 @@ def gerar():
         ),
         Paragraph("9. Reproducao", styles["Heading1"]),
         Paragraph(
-            "Instale dependencias, execute PyTest, PyLint, RADON e pre-commit "
-            "conforme README.md. Execute python app.py a partir do diretorio src.",
+            "Instale dependencias, configure .env local com credenciais fortes, "
+            "execute docker compose up -d e defina CADASTRO_PERSISTENCIA=mysql. "
+            "Os comandos de reproducao e testes estao no README.md.",
             styles["Normal"],
         ),
     ]

@@ -26,11 +26,13 @@
 - [x] Cadastrar, consultar, alterar, listar e analisar implementados
 - [x] Entradas invalidas com validacao implementadas
 - [x] PyLint executado e modulos ativos em 10.00/10
-- [x] RADON executado com complexidade media A (2.303571)
-- [x] PyTest implementado com 31 testes aprovados
+- [x] RADON executado com complexidade media A (2.315789)
+- [x] PyTest implementado: 33 testes aprovados no modo padrao
 - [x] SQLite DAO implementado e comprovado por testes
 - [x] MySQL DAO implementado com consultas parametrizadas
-- [ ] Conexao real com Docker/MySQL comprovada (Docker instalado, engine indisponivel)
+- [x] Conexao real com Docker/MySQL comprovada
+- [x] Cadastro, consulta, alteracao, listagem, analise e encerramento validados com MySQL
+- [x] Persistencia MySQL confirmada apos reinicio do container
 - [ ] Replicacao MySQL comprovada
 - [x] Docker Compose configurado
 - [x] `.env.example` criado sem credenciais reais
@@ -40,4 +42,15 @@
 - [x] CONTRIBUTING completo
 - [x] Evidencias de testes e qualidade documentadas
 - [ ] Colaboracao com outro estudante realizada
-- [ ] Publicacao no GitHub autorizada
+- [x] Publicacao no GitHub privado autorizada e realizada
+
+## Validacao MySQL - 30/11/2026
+
+- [x] Docker Engine iniciado apos atualizacao manual do WSL pelo estudante
+- [x] `docker compose up -d` executado sem remover recursos preexistentes
+- [x] Banco e tabela criados pelo `infra/init.sql`
+- [x] Testes de integracao real executados
+- [x] Container reiniciado sem remover o volume
+- [x] Registro recuperado apos o restart e registros sinteticos removidos
+- [ ] Replicacao MySQL comprovada (nao faz parte da configuracao atual)
+- [ ] Colaboracao real com outro estudante

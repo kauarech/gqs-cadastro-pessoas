@@ -5,8 +5,8 @@ services:
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-cadastro}
       MYSQL_USER: ${MYSQL_USER:-cadastro}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-cadastro}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-cadastro}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Configure MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configure MYSQL_ROOT_PASSWORD in .env}
     ports:
       - "${MYSQL_PORT:-3306}:3306"
     volumes:

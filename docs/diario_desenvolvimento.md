@@ -91,3 +91,34 @@ Em 30/11/2026, depois da auditoria de 69 blobs historicos, o repositorio
 locais foram enviadas sem force push e `integracao/projeto-final` foi configurada
 como branch padrao. O repositorio nao e acessivel anonimamente, preservando o
 endereco de e-mail pessoal que permanece nos metadados historicos.
+
+## Validacao MySQL real apos atualizacao do WSL
+
+Em 30/11/2026, o usuario atualizou manualmente o WSL para 3.0.5.0 e reiniciou
+o computador. O Docker Engine passou a responder. A verificacao inicial nao
+encontrou containers ou volumes preexistentes; em seguida, `docker compose up -d`
+baixou MySQL 8.4 e criou o container e o volume nomeado do projeto.
+
+Um `.env` local foi gerado com senhas aleatorias e permanece ignorado pelo Git.
+O log do container confirmou a criacao do banco `cadastro`, do usuario da
+aplicacao e a execucao de `infra/init.sql`.
+
+Os testes reais do `CadastroPessoas(MySQLPessoaDAO())` cobriram insercao,
+consulta case-insensitive, alteracao, leitura dos dados alterados, listagem e
+pessoa inexistente. O container foi reiniciado sem remover seu volume; um teste
+separado recuperou o registro alterado apos o restart. Apenas registros
+sinteticos de teste foram removidos por consultas SQL parametrizadas.
+
+Tambem foi executado `src/app.py` com `CADASTRO_PERSISTENCIA=mysql`, percorrendo
+cadastrar, consultar, alterar, listar, analisar e encerrar. As respostas foram
+confirmadas no terminal, e o registro sintetico foi removido.
+
+Resultados desta rodada:
+
+- PyTest padrao: 33 aprovados e 3 testes de integracao ignorados por padrao.
+- Testes MySQL reais: CRUD, recuperacao apos restart e limpeza, todos aprovados.
+- Interface interativa ligada ao MySQL: seis operacoes verificadas.
+- PyLint final: 10.00/10.
+- RADON: complexidade media A (2.315789).
+
+O container e o volume permanecem em execucao/armazenamento para uso posterior.

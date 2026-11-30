@@ -1,26 +1,21 @@
-Data: 2026-11-30
+Estado inicial registrado em 30/11/2026 16:00:
+- Docker Engine nao iniciava antes da atualizacao manual do WSL feita pelo usuario.
+- Nenhum container ou volume preexistente foi encontrado nesse momento.
+- VMP e WSL estavam habilitados; nao foram desativadas protecoes do Windows.
 
-Docker Desktop: 4.100.1 instalado; estado reportado: stopped.
-Docker CLI: 29.9.3.
-Docker Compose: v5.7.1.
-Compose config: docker compose -f compose.yaml config passou.
-Engine: chamada a dockerDesktopLinuxEngine retorna HTTP 500.
+Estado apos atualizacao do WSL 3.0.5.0 e reinicio do computador:
+- Docker Desktop 4.100.1; Docker Engine 29.9.3, contexto `desktop-linux`.
+- Docker Compose v5.7.1; `docker compose config` valido.
+- MySQL Community Server 8.4.13 ativo no container
+  `atividade_refatoracao_kaua-mysql-1`.
+- Porta host 3306 encaminhada a 3306 no container.
+- Volume nomeado persistente `atividade_refatoracao_kaua_cadastro_mysql_data`.
+- Inicializacao executou `infra/init.sql` e criou a tabela `pessoas`.
+- Antes de `compose up`, `docker ps -a` e `docker volume ls` estavam vazios.
+- Container reiniciado com `docker compose restart mysql`; volume permaneceu.
+- A recuperacao pelo DAO depois do restart passou.
 
-Windows:
-- VirtualMachinePlatform: habilitado.
-- Microsoft-Windows-Subsystem-Linux: habilitado.
-- HypervisorPresent: True.
-
-Processador exposto ao Windows:
-- AMD Ryzen 5 8500G w/ Radeon 740M Graphics.
-- VirtualizationFirmwareEnabled: True.
-- VMMonitorModeExtensions: False.
-- SecondLevelAddressTranslationExtensions: False.
-
-O log do Docker Desktop reportou supportsVirtualization=false e
-"no virtualization available". A VM atual nao expõe capacidades necessárias
-de virtualizacao aninhada; não foi desativada nenhuma protecao do Windows.
-
-Nenhum container, volume ou banco foi removido. Como o daemon nao iniciou,
-nao foi possivel enumerar containers pelo Docker nem provar MySQL ou persistencia
-apos reinicio.
+Nenhum container/volume anterior ou dado de usuario foi removido. O `.env`
+contem senhas geradas localmente, e esta ignorado pelo Git.
+- As senhas locais foram rotacionadas; a conexao e o ciclo CRUD/restart foram
+  repetidos com os novos valores sem exibir ou versionar as senhas.

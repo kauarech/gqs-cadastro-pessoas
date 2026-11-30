@@ -80,12 +80,13 @@ python app.py
 Para MySQL:
 
 ```powershell
+Get-Content .env | ForEach-Object {
+    if ($_ -match '^([^#=]+)=(.*)$') {
+        Set-Item -Path ("Env:" + $matches[1]) -Value $matches[2]
+    }
+}
 $env:CADASTRO_PERSISTENCIA = "mysql"
-$env:MYSQL_HOST = "127.0.0.1"
-$env:MYSQL_PORT = "3306"
-$env:MYSQL_DATABASE = "cadastro"
-$env:MYSQL_USER = "cadastro"
-$env:MYSQL_PASSWORD = "cadastro"
+Set-Location src
 python app.py
 ```
 
@@ -102,18 +103,49 @@ docker compose ps
 
 O Compose cria o banco `cadastro`, a tabela `pessoas` e um volume persistente
 `cadastro_mysql_data`. O script `infra/init.sql` cria a tabela na inicializacao.
+O Compose exige `MYSQL_PASSWORD` e `MYSQL_ROOT_PASSWORD` no `.env`; os valores
+do `.env.example` sao apenas marcadores e devem ser substituidos por senhas locais.
 
-Para executar a aplicacao com MySQL, utilize `MySQLPessoaDAO` ao instanciar
-`CadastroPessoas` em um ponto de entrada configurado com as variaveis de ambiente.
-As consultas usam parametros `%s`, evitando interpolacao direta de SQL.
+Para executar a aplicacao com MySQL, carregue o `.env` no ambiente do processo
+PowerShell e selecione o backend:
+
+```powershell
+Get-Content .env | ForEach-Object {
+    if ($_ -match '^([^#=]+)=(.*)$') {
+        Set-Item -Path ("Env:" + $matches[1]) -Value $matches[2]
+    }
+}
+$env:CADASTRO_PERSISTENCIA = "mysql"
+Set-Location src
+python app.py
+```
+
+As consultas do DAO usam parametros `%s`, evitando interpolacao direta de SQL.
+O segredo local fica no `.env`, ignorado pelo Git, e nao deve ser compartilhado.
 
 ## Testes
 
-```powers
+```powershell
 python -m pytest
 ```
 
-Resultado validado nesta entrega: 31 testes aprovados.
+Resultado validado sem servicos externos: 33 aprovados e 3 testes de integracao
+MySQL ignorados. Para habilitar os testes de integracao, carregue o `.env`,
+defina `RUN_MYSQL_INTEGRATION=1` e `MYSQL_INTEGRATION_PROBE` para um identificador
+unico. Execute em PowerShell:
+
+```powershell
+Get-Content .env | ForEach-Object {
+    if ($_ -match '^([^#=]+)=(.*)$') {
+        Set-Item -Path ("Env:" + $matches[1]) -Value $matches[2]
+    }
+}
+$env:RUN_MYSQL_INTEGRATION = "1"
+$env:MYSQL_INTEGRATION_PROBE = [guid]::NewGuid().ToString("N")
+python -m pytest -k mysql_crud_and_case_insensitive_lookup
+docker compose restart mysql
+python -m pytest -k "mysql_record_survives_container_restart or mysql_cleanup_integration_probe"
+```
 
 ## Qualidade
 
@@ -124,15 +156,14 @@ radon mi src -s
 pre-commit run --all-files
 ```
 
-Nota PyLint validada: 10.00/10. RADON validado: complexidade media A (2.303571).
+Nota PyLint validada: 10.00/10. RADON validado: complexidade media A (2.315789).
 
-## Docker e limite desta maquina
+## Docker/MySQL validado
 
-O Compose foi validado com `docker compose config`. O daemon Docker Desktop foi
-instalado, mas permanece parado e responde HTTP 500 pela pipe
-`dockerDesktopLinuxEngine`. O diagnostico local reporta `VMMonitorModeExtensions`
-e `SecondLevelAddressTranslationExtensions` como indisponiveis no processador
-exposto ao Windows, impedindo virtualizacao aninhada para o engine Linux.
-Nao foi possivel iniciar ou validar o container MySQL neste ambiente. Nenhum
-container, volume ou banco existente foi removido.
-Nao foram alterados ou removidos containers, volumes ou bancos existentes.
+Em 30/11/2026, apos o usuario instalar manualmente WSL 3.0.5.0 e reiniciar,
+Docker Engine 29.9.3 e MySQL 8.4.13 foram iniciados e testados. As operacoes do
+Cadastro foram exercitadas no MySQL e o registro de teste foi recuperado depois
+de reiniciar o container. O volume persistente
+`atividade_refatoracao_kaua_cadastro_mysql_data` permanece ativo. Antes da
+inicializacao nao havia containers nem volumes Docker existentes; nenhum dado
+ou volume foi removido.
