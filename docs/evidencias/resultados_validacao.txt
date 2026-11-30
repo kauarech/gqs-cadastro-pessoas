@@ -1,0 +1,27 @@
+Data: 2026-11-30
+Python: 3.14.7
+
+pytest:
+31 items collected
+31 passed
+
+pylint modulos ativos:
+10.00/10
+
+radon:
+Average complexity: A (2.3035714285714284)
+
+sistema:
+Entrada 6 encerrou o programa com a mensagem "Programa encerrado."
+
+docker:
+Comando docker indisponivel no PATH nesta maquina.
+Docker Desktop nao encontrado nos caminhos comuns.
+Docker Compose nao iniciado.
+
+pre-commit:
+trailing-whitespace: passou
+end-of-file-fixer: passou
+check-added-large-files: passou
+pylint: passou
+pytest: passou

@@ -1,4 +1,5 @@
 [MAIN]
+ignore-patterns=^cadastro_legado\.py$
 
 [MESSAGES CONTROL]
 disable=

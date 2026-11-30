@@ -76,8 +76,9 @@ def analisar(cadastro):
         print(f"{campo}: {valor}")
 
 
-def main():
-    cadastro = CadastroPessoas()
+def main(cadastro=None):
+    if cadastro is None:
+        cadastro = CadastroPessoas()
 
     operacoes = {
         "1": cadastrar,

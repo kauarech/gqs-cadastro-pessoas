@@ -1,0 +1,115 @@
+# Cadastro de Pessoas - Projeto Integrador GQS
+
+## Identificacao
+
+- Projeto: Cadastro de Pessoas
+- Disciplina: Gestao da Qualidade de Software
+- Estudante: Kaua Gabriel Rech
+- Branch principal de integracao: `integracao/projeto-final`
+
+## Objetivo
+
+O sistema evoluiu de uma implementacao baseada em listas para uma aplicacao modular
+orientada a objetos, com separacao entre interface, modelo, regras de cadastro,
+analise e persistencia. O projeto demonstra rastreabilidade Git, qualidade estatica,
+testes automatizados e preparacao para Docker/MySQL.
+
+## Funcionalidades
+
+- cadastrar, consultar, alterar e listar pessoas;
+- analisar faixa etaria, situacao de e-mail, provedor e condicao de contato;
+- encerrar o programa;
+- rejeitar nome, idade e outros dados invalidos;
+- persistir pessoas em memoria, SQLite ou MySQL por meio de DAO.
+
+## Estrutura
+
+```text
+src/                 codigo da aplicacao e DAOs
+tests/               testes PyTest
+infra/               scripts de inicializacao do banco
+docs/evidencias/     evidencias reais dos resultados
+docs/               diario e documentacao tecnica
+compose.yaml         infraestrutura MySQL
+.pylintrc            configuracao PyLint
+.pre-commit-config.yaml
+pytest.ini
+requirements.txt
+.env.example
+```
+
+`src/cadastro_legado.py` e um artefato historico da versao anterior baseada em
+listas. Ele nao pertence ao fluxo ativo da aplicacao e esta documentado e excluido
+da analise Pylint dos modulos ativos.
+
+## Tecnologias
+
+Python 3.14, PyTest, PyLint, RADON, pre-commit, SQLite, MySQL Connector/Python,
+MySQL 8.4 e Docker Compose.
+
+## Preparacao do ambiente
+
+Execute no Windows PowerShell:
+
+```powershell
+cd C:\Users\Usuário\Downloads\atividade_refatoracao_kaua
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+pre-commit install
+```
+
+## Executar o sistema
+
+```powershell
+cd src
+python app.py
+```
+
+O modo padrao usa armazenamento em memoria. Os testes usam SQLite para comprovar
+cadastro, alteracao e recuperacao persistente.
+
+## Executar o MySQL com Docker Compose
+
+1. Instale e inicie o Docker Desktop.
+2. Copie `.env.example` para `.env` e altere as senhas locais.
+3. Execute:
+
+```powershell
+docker compose up -d
+docker compose ps
+```
+
+O Compose cria o banco `cadastro`, a tabela `pessoas` e um volume persistente
+`cadastro_mysql_data`. O script `infra/init.sql` cria a tabela na inicializacao.
+
+Para executar a aplicacao com MySQL, utilize `MySQLPessoaDAO` ao instanciar
+`CadastroPessoas` em um ponto de entrada configurado com as variaveis de ambiente.
+As consultas usam parametros `%s`, evitando interpolacao direta de SQL.
+
+## Testes
+
+```powers
+python -m pytest
+```
+
+Resultado validado nesta entrega: 31 testes aprovados.
+
+## Qualidade
+
+```powershell
+python -m pylint src/app.py src/analise.py src/cadastro_pessoas.py src/pessoa.py src/pessoa_dao.py src/sqlite_dao.py src/mysql_dao.py --rcfile=.pylintrc
+radon cc src -a -s
+radon mi src -s
+pre-commit run --all-files
+```
+
+Nota PyLint validada: 10.00/10. RADON validado: complexidade media A (2.303571).
+
+## Docker e limite desta maquina
+
+Na data desta implementacao, o executavel `docker` nao estava disponivel no PATH e
+o Docker Desktop nao foi encontrado nos caminhos comuns. Por isso, o Compose foi
+configurado, mas o inicio real do MySQL nao pode ser comprovado neste ambiente.
+Nao foram alterados ou removidos containers, volumes ou bancos existentes.

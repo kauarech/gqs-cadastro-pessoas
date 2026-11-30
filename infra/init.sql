@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS pessoas (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    nome VARCHAR(120) NOT NULL,
+    idade INT UNSIGNED NOT NULL,
+    email VARCHAR(180) NOT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_pessoas_nome (nome)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

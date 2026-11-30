@@ -6,3 +6,6 @@ __pycache__/
 .coverage
 htmlcov/
 .pylint.d/
+cadastro.db
+*.log
+docs/evidencias/*.tmp
