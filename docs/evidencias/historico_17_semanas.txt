@@ -1,0 +1,12 @@
+Tabela de evidencia semanal disponivel
+
+Semana ISO | Data | Evidencia propria no historico
+38 | 2026-09-14 | d26f8bf Refatora analise de pessoa para reduzir complexidade
+39 | 2026-09-22 | 052233e, dcb8c28
+40 | 2026-09-29 | 4121d4a
+41 | 2026-10-06 | 68aef3c, d80a2b8, 71ec527, 67d1f7c, a670ed3, 31ab92e
+49 | 2026-11-30 | 1ff3e14, 9752eca, 2735376, df590d8, 1ade895, d8c9fd3
+
+Atividades posteriores ao periodo informado nao serao retrodatadas.
+Sem o calendario oficial das 17 semanas letivas, nao e possivel declarar quais
+semanas restantes correspondem exatamente a lacunas obrigatorias.

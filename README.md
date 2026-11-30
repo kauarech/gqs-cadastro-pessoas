@@ -68,7 +68,25 @@ python app.py
 ```
 
 O modo padrao usa armazenamento em memoria. Os testes usam SQLite para comprovar
-cadastro, alteracao e recuperacao persistente.
+cadastro, alteracao e recuperacao persistente. Para selecionar persistencia:
+
+```powershell
+$env:CADASTRO_PERSISTENCIA = "sqlite"
+$env:CADASTRO_SQLITE = "cadastro.db"
+python app.py
+```
+
+Para MySQL:
+
+```powershell
+$env:CADASTRO_PERSISTENCIA = "mysql"
+$env:MYSQL_HOST = "127.0.0.1"
+$env:MYSQL_PORT = "3306"
+$env:MYSQL_DATABASE = "cadastro"
+$env:MYSQL_USER = "cadastro"
+$env:MYSQL_PASSWORD = "cadastro"
+python app.py
+```
 
 ## Executar o MySQL com Docker Compose
 

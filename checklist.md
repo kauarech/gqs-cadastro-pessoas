@@ -30,7 +30,7 @@
 - [x] PyTest implementado com 31 testes aprovados
 - [x] SQLite DAO implementado e comprovado por testes
 - [x] MySQL DAO implementado com consultas parametrizadas
-- [ ] Conexao real com Docker/MySQL comprovada
+- [ ] Conexao real com Docker/MySQL comprovada (Docker instalado, engine indisponivel)
 - [ ] Replicacao MySQL comprovada
 - [x] Docker Compose configurado
 - [x] `.env.example` criado sem credenciais reais

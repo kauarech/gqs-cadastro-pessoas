@@ -65,10 +65,11 @@ docker compose down
 - Persistencia SQLite: cadastro e recuperacao comprovados em banco temporario.
 
 ## Docker
-
-Na validacao, `docker` nao estava disponivel no PATH e o Docker Desktop nao foi
-encontrado nos caminhos comuns. O Compose e o script SQL foram preparados, mas
-a inicializacao real do container nao pode ser comprovada nesta maquina.
+Docker Desktop 4.100.1 foi instalado em 30/11/2026. Virtual Machine Platform
+e WSL foram habilitados e o Windows confirmou o hipervisor presente. O Docker
+CLI e o Compose foram instalados, mas o daemon Linux permaneceu indisponivel
+com resposta HTTP 500 da pipe `dockerDesktopLinuxEngine`. Por isso o Compose
+e o MySQL nao puderam ser iniciados nesta maquina.
 
 ## Historico
 

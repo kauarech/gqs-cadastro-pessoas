@@ -1,3 +1,8 @@
+"""Testes do cadastro em memoria."""
+
+# Pytest injeta fixtures pelo nome do parametro.
+# pylint: disable=redefined-outer-name
+
 import pytest
 
 from cadastro_pessoas import CadastroPessoas

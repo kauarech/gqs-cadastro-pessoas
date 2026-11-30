@@ -1,8 +1,12 @@
 
 """Interface do sistema de cadastro de pessoas."""
 
+import os
+
 from cadastro_pessoas import CadastroPessoas
 from analise import analisar_pessoa
+from mysql_dao import MySQLPessoaDAO
+from sqlite_dao import SQLitePessoaDAO
 
 
 def exibir_menu():
@@ -76,9 +80,25 @@ def analisar(cadastro):
         print(f"{campo}: {valor}")
 
 
+def criar_cadastro():
+    """Cria o cadastro conforme a persistencia configurada no ambiente."""
+    persistencia = os.getenv("CADASTRO_PERSISTENCIA", "memoria").lower()
+
+    if persistencia == "sqlite":
+        banco = os.getenv("CADASTRO_SQLITE", "cadastro.db")
+        print(f"Persistencia SQLite: {banco}")
+        return CadastroPessoas(SQLitePessoaDAO(banco))
+
+    if persistencia == "mysql":
+        print("Persistencia MySQL")
+        return CadastroPessoas(MySQLPessoaDAO())
+
+    return CadastroPessoas()
+
+
 def main(cadastro=None):
     if cadastro is None:
-        cadastro = CadastroPessoas()
+        cadastro = criar_cadastro()
 
     operacoes = {
         "1": cadastrar,
