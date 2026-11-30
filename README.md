@@ -144,6 +144,18 @@ $env:RUN_MYSQL_INTEGRATION = "1"
 $env:MYSQL_INTEGRATION_PROBE = [guid]::NewGuid().ToString("N")
 python -m pytest -k mysql_crud_and_case_insensitive_lookup
 docker compose restart mysql
+$mysqlReady = $false
+for ($attempt = 0; $attempt -lt 30; $attempt++) {
+    python -c "import os, mysql.connector; c = mysql.connector.connect(host=os.getenv('MYSQL_HOST', '127.0.0.1'), port=int(os.getenv('MYSQL_PORT', '3306')), user=os.getenv('MYSQL_USER', 'cadastro'), password=os.getenv('MYSQL_PASSWORD'), database=os.getenv('MYSQL_DATABASE', 'cadastro')); c.close()" 2>$null
+    if ($LASTEXITCODE -eq 0) {
+        $mysqlReady = $true
+        break
+    }
+    Start-Sleep -Seconds 2
+}
+if (-not $mysqlReady) {
+    throw "MySQL nao ficou pronto para conexoes dentro de 60 segundos."
+}
 python -m pytest -k "mysql_record_survives_container_restart or mysql_cleanup_integration_probe"
 ```
 

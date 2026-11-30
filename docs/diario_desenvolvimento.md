@@ -122,3 +122,19 @@ Resultados desta rodada:
 - RADON: complexidade media A (2.315789).
 
 O container e o volume permanecem em execucao/armazenamento para uso posterior.
+
+## Revisao do relatorio tecnico
+
+Em 30/11/2026, o relatorio foi reestruturado para seguir a referencia visual
+aprovada: capa com faixa teal e detalhe dourado, titulos azul-marinho, paineis
+azul-acinzentados, tabelas, blocos de comando e rodape numerado. O conteudo foi
+ampliado com arquitetura, rastreabilidade funcional, resultados, linha do tempo,
+limites do historico semanal, publicacao, colaboracao pendente e roteiro de
+reproducao. O PDF final tem 13 paginas e foi revisado visualmente pagina a pagina.
+
+Durante a repeticao da integracao, a conexao tentada imediatamente depois do
+restart falhou transitoriamente enquanto o MySQL iniciava. A consulta foi
+repetida apos a confirmacao de conectividade; a recuperacao e a limpeza do
+registro sintetico passaram. As instrucoes README agora aguardam a conexao do
+banco antes da etapa de persistencia. A falha observada e registrada em
+`docs/evidencias/mysql_integracao.txt`; nao houve mudanca de codigo funcional.

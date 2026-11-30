@@ -30,3 +30,14 @@ Volume: atividade_refatoracao_kaua_cadastro_mysql_data
 
 Os valores de credenciais nao sao armazenados nesta evidencia. `.env` permanece
 local e ignorado pelo Git.
+
+Revalidacao durante a revisao do relatorio, em 30/11/2026:
+- O teste de CRUD MySQL passou (1 aprovado).
+- Uma primeira tentativa dos testes de recuperacao logo apos `docker compose
+  restart mysql` encontrou erro transitorio 2013 durante a inicializacao.
+- Os logs do container confirmaram `ready for connections`; apos confirmar
+  conectividade direta, recuperacao e limpeza passaram (2 aprovados).
+- O container permaneceu em execucao e o volume continuou montado. O registro
+  criado por este teste foi identificado e removido pelo teste de limpeza.
+- As instrucoes de reproducao agora aguardam conexao MySQL antes de executar
+  os testes posteriores ao restart. Nenhum codigo funcional foi alterado.
