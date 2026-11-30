@@ -138,3 +138,27 @@ repetida apos a confirmacao de conectividade; a recuperacao e a limpeza do
 registro sintetico passaram. As instrucoes README agora aguardam a conexao do
 banco antes da etapa de persistencia. A falha observada e registrada em
 `docs/evidencias/mysql_integracao.txt`; nao houve mudanca de codigo funcional.
+
+## Revisao solicitada do relatorio
+
+Em 30/11/2026, foi mantida a identidade visual aprovada e aplicada uma rodada
+restrita ao PDF e aos documentos de evidencia: adicao do periodo na capa,
+remocao do quadro Base Documental, ajuste das colunas dos testes, explicitacao
+dos quatro resultados PyLint e dos respectivos escopos, comandos PowerShell
+para as variaveis locais do `.env`, e retirada da mencao ao modelo visual.
+
+Os sete commits de 07/09/2026 do repositorio externo `C:\GQS\cadastro` foram
+registrados com hashes, autoria e horarios originais. Eles servem como
+evidencia documental da semana ISO 37; nao foram copiados para o grafo Git
+atual. O calendario das 17 semanas letivas continua sem confirmacao. Nenhuma
+captura visual real foi encontrada nos arquivos de evidencias, portanto nao
+foram adicionadas imagens.
+
+O PDF foi regenerado com 13 paginas e revisto no visualizador, incluindo capa,
+paginas de testes e PyLint, historico e instrucoes finais. A sintaxe do gerador,
+`git diff --check` e os hooks pre-commit aplicaveis passaram; o hook de PyTest
+tambem passou. Nenhum arquivo de codigo funcional foi alterado.
+
+A revisao foi registrada no commit
+`7d0e80de1b80708b0036330a1584ef78f57435a1` e sincronizada sem force push com
+`origin/integracao/projeto-final`; o ref remoto foi confirmado no mesmo hash.

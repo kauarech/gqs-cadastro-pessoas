@@ -23,3 +23,11 @@ Branches publicadas:
 O endereco nao e acessivel anonimamente; a visibilidade privada foi escolhida
 para manter o e-mail historico fora de acesso publico.
 Nenhuma credencial foi registrada nos arquivos do repositorio.
+
+Atualizacao documental:
+- Commit 7d0e80de1b80708b0036330a1584ef78f57435a1
+  (`docs: atualiza evidencias e revisao final do relatorio`) foi enviado em
+  2026-11-30 para `origin/integracao/projeto-final`.
+- A verificacao de `git ls-remote` confirmou o mesmo hash no ref remoto.
+- A visibilidade e as branches do repositorio nao foram alteradas nesta
+  sincronizacao.
