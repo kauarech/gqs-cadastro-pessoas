@@ -162,3 +162,32 @@ tambem passou. Nenhum arquivo de codigo funcional foi alterado.
 A revisao foi registrada no commit
 `7d0e80de1b80708b0036330a1584ef78f57435a1` e sincronizada sem force push com
 `origin/integracao/projeto-final`; o ref remoto foi confirmado no mesmo hash.
+
+## Colaboracao entre estudantes integrada
+
+Em 30/11/2026, foi concluida a colaboracao de Sofia Emanuelli Perotti
+Schweigert (`SofiaSchweigert`) pelo fluxo de branch compartilhada, mantendo o
+repositorio privado e sem criar fork. Na branch `colaboracao/testes-adicionais`,
+a colaboradora adicionou tres novos casos em `tests/test_pessoa.py`: aceitação
+das idades limite 0 e 150 e rejeicao de nome composto apenas por espacos.
+
+O commit `f3964511d921727db14a6537d746198a08dde991` registra o nome e o e-mail
+Git da colaboradora; o GitHub associa o commit a conta `SofiaSchweigert`. O
+Pull Request
+[#1 - Adiciona testes de validacao de pessoa](https://github.com/kauarech/gqs-cadastro-pessoas/pull/1)
+foi aprovado por `kauarech` (proprietario do repositorio) em
+2026-11-30T21:03:12Z e integrado em 2026-11-30T21:03:24Z pelo merge
+`2b6dd0c93854ba927f6f8b0f1cd3da488838294b`. As datas e autorias originais foram
+preservadas. O GitHub nao reportou checks automatizados para o PR/commit.
+
+A execucao local de PyTest apos o merge coletou 39 casos: 36 aprovados e 3
+testes MySQL ignorados por padrao. O pre-commit foi executado e aprovado. A
+evidencia consultavel do GitHub e os resultados estao em
+`docs/evidencias/colaboracao_github.txt` e
+`docs/evidencias/resultados_validacao.txt`.
+
+O README, o checklist, este diario, a evidencia de colaboracao e o relatorio
+tecnico foram atualizados. O PDF foi regenerado com a identidade visual
+aprovada e a identificacao do 4º periodo. A ressalva permanece: nao foi
+localizado o calendario oficial das 17 semanas letivas, e as lacunas semanais
+nao foram retrodatadas ou preenchidas artificialmente.

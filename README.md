@@ -129,8 +129,8 @@ O segredo local fica no `.env`, ignorado pelo Git, e nao deve ser compartilhado.
 python -m pytest
 ```
 
-Resultado validado sem servicos externos: 33 aprovados e 3 testes de integracao
-MySQL ignorados. Para habilitar os testes de integracao, carregue o `.env`,
+Resultado validado sem servicos externos: 36 aprovados e 3 testes de integracao
+MySQL ignorados (39 casos coletados). Para habilitar os testes de integracao, carregue o `.env`,
 defina `RUN_MYSQL_INTEGRATION=1` e `MYSQL_INTEGRATION_PROBE` para um identificador
 unico. Execute em PowerShell:
 
@@ -179,3 +179,21 @@ de reiniciar o container. O volume persistente
 `atividade_refatoracao_kaua_cadastro_mysql_data` permanece ativo. Antes da
 inicializacao nao havia containers nem volumes Docker existentes; nenhum dado
 ou volume foi removido.
+
+## Colaboracao entre estudantes
+
+A colaboracao foi realizada pela branch compartilhada
+`colaboracao/testes-adicionais` (sem fork, pois o repositorio e privado).
+Sofia Emanuelli Perotti Schweigert (`SofiaSchweigert`) adicionou tres novos
+casos automatizados em `tests/test_pessoa.py`: aceita as idades limite 0 e 150
+e rejeita nome composto apenas por espacos.
+
+- Pull Request: [#1 - Adiciona testes de validacao de pessoa](https://github.com/kauarech/gqs-cadastro-pessoas/pull/1)
+- Commit da contribuicao: `f3964511d921727db14a6537d746198a08dde991`
+- Revisao: aprovado por `kauarech` em 30/11/2026, antes da integracao.
+- Commit de integracao: `2b6dd0c93854ba927f6f8b0f1cd3da488838294b`
+- PyTest apos integracao: 36 aprovados e 3 ignorados por padrao (39 coletados).
+- Pre-commit: aprovado.
+
+Os commits mantem a autoria e as datas registradas pelo GitHub. Consulte
+`docs/evidencias/colaboracao_github.txt` para os registros verificados.

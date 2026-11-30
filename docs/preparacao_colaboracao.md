@@ -1,62 +1,22 @@
-# Preparacao da colaboracao
+# Colaboracao entre estudantes - registro final
 
-## Fluxo confirmado
+O repositorio `kauarech/gqs-cadastro-pessoas` permaneceu privado. Foi usado o
+fluxo alternativo por branch compartilhada; nao houve fork.
 
-O repositorio `kauarech/gqs-cadastro-pessoas` e privado. A tentativa de
-disponibilizar um fork privado foi recusada pelo GitHub neste plano: forks
-privados exigem upgrade ou tornar o repositorio publico. A privacidade foi
-mantida e foi usado o fluxo alternativo por branch compartilhada.
+Em 30/11/2026, Sofia Emanuelli Perotti Schweigert (`SofiaSchweigert`) contribuiu
+na branch `colaboracao/testes-adicionais` com tres testes novos em
+`tests/test_pessoa.py`, cobrindo as idades limite 0 e 150 e a rejeicao de nome
+composto apenas por espacos. O commit
+`f3964511d921727db14a6537d746198a08dde991` aparece no GitHub com a autoria da
+colaboradora.
 
-Em 30/11/2026, o proprietario convidou `SofiaSchweigert` com permissao `write`.
-O acesso foi confirmado pela API do GitHub como `write`. A branch
-`colaboracao/testes-adicionais` foi criada a partir de
-`integracao/projeto-final` e publicada em `origin`. No momento desta preparacao,
-a branch aponta para `358fcd79a7773eea336dc18a5f3d308352ae8a6c`, igual ao tip
-da branch de integracao.
+O Pull Request
+[#1 - Adiciona testes de validacao de pessoa](https://github.com/kauarech/gqs-cadastro-pessoas/pull/1)
+foi revisado e aprovado por `kauarech` em 30/11/2026 e integrado pelo merge
+`2b6dd0c93854ba927f6f8b0f1cd3da488838294b` na branch
+`integracao/projeto-final`.
 
-## Orientacao para a colaboradora
-
-1. Na sua propria conta GitHub, clone ou atualize o repositorio e confira a
-   branch remota:
-
-   ```powershell
-   git clone https://github.com/kauarech/gqs-cadastro-pessoas.git
-   cd gqs-cadastro-pessoas
-   git fetch origin
-   git switch --track origin/colaboracao/testes-adicionais
-   ```
-
-   Se ja houver um clone, use `git fetch origin` e troque para a branch remota.
-2. Execute os testes atuais antes de editar. Sao 36 casos coletados: 33 passam
-   e 3 testes de integracao MySQL ficam ignorados por padrao.
-3. Acrescente testes apenas em `tests/`, sem mudar o codigo funcional e sem
-   repetir os casos atuais. Casos ainda nao cobertos incluem os limites de
-   faixa etaria em 12, 17, 18, 29, 30, 59 e 60 anos, dominios de provedor com
-   maiusculas/minusculas e `Pessoa.from_row(None)`. Escolha casos que considere
-   relevantes e mantenha as assercoes alinhadas ao comportamento implementado.
-4. Rode PyTest, PyLint e pre-commit conforme `CONTRIBUTING.md`. Confirme que
-   somente os testes intencionais foram alterados.
-5. Configure `user.name` e `user.email` apenas neste clone, usando seu nome
-   real e um e-mail verificado na sua conta GitHub. Faca o commit com sua
-   propria conta e autoria; nao use credenciais ou identidade de outra pessoa.
-6. Envie a branch compartilhada com `git push origin colaboracao/testes-adicionais`
-   e abra um Pull Request de `colaboracao/testes-adicionais` para
-   `integracao/projeto-final`.
-7. Aguarde a revisao efetiva do proprietario. Nao integre o PR ate que a
-   revisao e a aprovacao tenham sido registradas.
-
-## Evidencias a registrar apos a contribuicao
-
-- commit(s) e autoria apresentados pelo GitHub;
-- link e estado do Pull Request;
-- diff e comentarios da revisao;
-- aprovacao do proprietario;
-- execucoes finais de PyTest, PyLint e pre-commit;
-- hash de integracao e registro de sincronizacao com GitHub.
-
-## Estado nesta preparacao
-
-A colaboradora tem permissao confirmada e a branch compartilhada esta
-disponivel. Ainda nao ha commit de testes da colaboradora, Pull Request,
-revisao, aprovacao ou integracao. Esses eventos devem ser registrados apenas
-depois de ocorrerem; nao devem ser simulados ou atribuidos antecipadamente.
+A validacao local apos a integracao coletou 39 casos: 36 aprovados e 3 testes
+de integracao MySQL ignorados por padrao. O pre-commit foi aprovado. A evidencia
+detalhada do GitHub e da validacao esta em
+`docs/evidencias/colaboracao_github.txt`.

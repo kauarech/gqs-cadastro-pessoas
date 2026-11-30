@@ -450,6 +450,10 @@ def montar_conteudo():
             "Fonte do quadro: histórico Git local em formato ISO e arquivo docs/evidencias/historico_repositorios.txt. A linha do tempo destaca marcos, não substitui a inspeção integral do log.",
             "RASTREABILIDADE",
         ),
+        paragrafo(
+            "Colaboração integrada em 30/11/2026: Sofia Emanuelli Perotti Schweigert (GitHub <font name='Courier'>SofiaSchweigert</font>) contribuiu com o commit <font name='Courier'>f396451</font>, posteriormente integrado pelo merge <font name='Courier'>2b6dd0c93854ba927f6f8b0f1cd3da488838294b</font> após revisão aprovada no <link href='https://github.com/kauarech/gqs-cadastro-pessoas/pull/1' color='#2B7377'>Pull Request #1</link>. As datas e autorias são as registradas pelo GitHub.",
+            "SmallGQS",
+        ),
         PageBreak(),
     ]
 
@@ -503,9 +507,9 @@ def montar_conteudo():
     story += [
         metricas_cartoes(
             [
-                ("PyTest padrão", "33", "aprovados"),
+                ("PyTest padrão", "36", "aprovados"),
                 ("Integração MySQL", "3", "ignorados por padrão"),
-                ("Total coletado", "36", "casos identificados"),
+                ("Total coletado", "39", "casos identificados"),
             ]
         ),
         Spacer(1, 0.25 * cm),
@@ -515,7 +519,7 @@ def montar_conteudo():
                 [paragrafo("tests/test_analise.py", "FileGQS"), "18", "5 limites de faixa etária; e-mail ausente/inválido/utilizável; provedores; quatro condições de contato; resultado integrado."],
                 [paragrafo("tests/test_app.py", "FileGQS"), "2", "Cadastro/listagem/saída e tratamento de opção e idade inválidas."],
                 [paragrafo("tests/test_cadastro_pessoas.py", "FileGQS"), "6", "Cadastro, busca, alteração, inexistência, cópia ao listar e dado inválido."],
-                [paragrafo("tests/test_pessoa.py", "FileGQS"), "5", "Construção válida e quatro variações de dado inválido."],
+                [paragrafo("tests/test_pessoa.py", "FileGQS"), "8", "Construção válida, quatro dados inválidos, idades limite 0 e 150 e nome apenas com espaços; inclui três casos da colaboração."],
                 [paragrafo("tests/test_sqlite_dao.py", "FileGQS"), "2", "Recuperação após nova instância e alteração persistente."],
                 [paragrafo("tests/test_mysql_dao_integration.py", "FileGQS"), "3", "CRUD/consulta sem distinção de caixa; recuperação após reinício; limpeza do registro sintético."],
             ],
@@ -524,10 +528,10 @@ def montar_conteudo():
         Spacer(1, 0.22 * cm),
         paragrafo("Interpretação do resultado padrão", "H2GQS"),
         paragrafo(
-            "A execução reproduzida nesta revisão coletou 36 casos: 33 passaram e 3 foram ignorados pelo marcador opt-in da integração MySQL. Portanto, os ignorados não são falhas nem aprovações de banco; a comprovação do MySQL vem da execução separada contra o serviço real."
+            "A execução local após a integração do PR #1 coletou 39 casos: 36 passaram e 3 foram ignorados pelo marcador opt-in da integração MySQL. Portanto, os ignorados não são falhas nem aprovações de banco; a comprovação do MySQL vem da execução separada contra o serviço real."
         ),
         chamada(
-            "Saída observada em 30/11/2026: 33 passed, 3 skipped em 0,13 s. Comando: python -m pytest -q. A coleta separada confirmou 36 itens.",
+            "Saída local observada em 30/11/2026: 36 passed, 3 skipped em 0,16 s (39 coletados). Comando: python -m pytest.",
             "EVIDÊNCIA DE EXECUÇÃO",
         ),
         PageBreak(),
@@ -710,6 +714,7 @@ def montar_conteudo():
                 ["E-01", "docs/evidencias/mysql_integracao.txt — CRUD, restart, consulta e limpeza de dados sintéticos."],
                 ["E-02", "docs/evidencias/docker_diagnostico.txt — versões, estado do Engine, serviço, porta e volume."],
                 ["E-03", "docs/evidencias/resultados_validacao.txt — PyTest, PyLint, RADON e hooks."],
+                ["E-04", "docs/evidencias/colaboracao_github.txt — autoria, revisão, aprovação, PR e merge."],
             ],
             [2.0 * cm, 15.0 * cm],
         ),
@@ -767,7 +772,7 @@ def montar_conteudo():
             [
                 ["Repositório", "kauarech/gqs-cadastro-pessoas, privado."],
                 ["Branch padrão", "integracao/projeto-final."],
-                ["Branches enviadas", "analise-estatica; backup/pre-final-20261130; integracao/projeto-final; master; refactor/orientacao-objetos."],
+                ["Branches enviadas", "analise-estatica; backup/pre-final-20261130; colaboracao/testes-adicionais; integracao/projeto-final; master; refactor/orientacao-objetos."],
                 ["Histórico", "Preservado; sem force push ou reescrita de datas/autoria."],
                 ["Auditoria", "Verificação registrada de blobs alcançáveis e padrões de credenciais; .env ignorado e não versionado."],
                 ["Acesso público", "Não configurado; URL exige autenticação enquanto o repositório permanecer privado."],
@@ -775,24 +780,24 @@ def montar_conteudo():
             [3.5 * cm, 13.5 * cm],
         ),
         Spacer(1, 0.24 * cm),
-        paragrafo("Colaboração real ainda pendente", "H2GQS"),
+        paragrafo("Colaboração realizada e integrada", "H2GQS"),
         paragrafo(
-            "Não há evidência de contribuição realizada por outro estudante: fork, branch de colaborador, mudança substantiva, commit, Pull Request, revisão e integração aprovada. O documento docs/preparacao_colaboracao.md descreve o fluxo, mas preparação não equivale à execução. Essa etapa depende da participação identificável de outra pessoa e não pode ser simulada pelo autor."
+            "O repositório permaneceu privado e a colaboração ocorreu por branch compartilhada, sem fork. Sofia Emanuelli Perotti Schweigert (GitHub <font name='Courier'>SofiaSchweigert</font>) contribuiu com três novos casos automatizados em <font name='Courier'>tests/test_pessoa.py</font>: aceitação das idades limite 0 e 150 e rejeição de nome composto apenas por espaços. O commit <font name='Courier'>f3964511d921727db14a6537d746198a08dde991</font> aparece com a autoria GitHub da colaboradora."
         ),
         tabela(
-            ["Etapa exigida", "Situação"],
+            ["Etapa", "Evidência verificada"],
             [
-                ["Fork e branch do colega", "Pendente — requer conta e autoria reais."],
-                ["Alteração e commit", "Pendente — deve conter contribuição substantiva verificável."],
-                ["Pull Request e revisão", "Pendente — revisão por estudante distinto."],
-                ["Integração aprovada", "Pendente — somente após revisão e aprovação reais."],
+                ["Fluxo e branch", "Branch compartilhada colaboracao/testes-adicionais; nenhum fork."],
+                ["Autoria", "SofiaSchweigert; commit f396451."],
+                ["Pull Request e revisão", "PR #1 aprovado por kauarech (proprietário) às 21:03:12Z."],
+                ["Integração", "Merge 2b6dd0c às 21:03:24Z em integracao/projeto-final."],
             ],
             [5.0 * cm, 12.0 * cm],
         ),
         Spacer(1, 0.2 * cm),
         chamada(
-            "O endereço de e-mail não é reproduzido neste relatório. A publicação continua privada como medida de minimização de exposição; alterar a visibilidade exigiria decisão consciente sobre metadados históricos.",
-            "PRIVACIDADE",
+            "A autoria e as datas foram conferidas no GitHub. O revisor registrado é o proprietário do repositório; nenhum check automatizado foi reportado pelo GitHub. A aprovação de revisão e a validação local são evidências distintas.",
+            "RASTREABILIDADE DA REVISÃO",
         ),
         PageBreak(),
     ]
@@ -801,17 +806,17 @@ def montar_conteudo():
         "11",
         "Limitações e próximos passos",
         "Pendências e avaliação final",
-        "Os resultados de implementação e teste são concretos, mas não eliminam os itens acadêmicos e operacionais que dependem de calendário oficial, de terceiro colaborador ou de requisitos adicionais.",
+        "Os resultados de implementação e teste são concretos. Permanecem itens acadêmicos e operacionais que dependem do calendário oficial e da confirmação de requisitos adicionais.",
     )
     story += [
         tabela(
             ["Requisito / aspecto", "Situação", "Ação restante"],
             [
                 ["Cadastro, consulta, alteração, listagem, análise e saída", "Validado", "Nenhuma pendência técnica identificada na execução documentada."],
-                ["Testes, PyLint, RADON e pre-commit", "Validado", "Manter execuções em futuras alterações."],
+                ["Testes, PyLint, RADON e pre-commit", "Validado; 36 aprovados e 3 ignorados (39 coletados)", "Manter execuções em futuras alterações."],
                 ["MySQL/Compose e persistência após restart", "Validado com espera de prontidão", "Aguardar o servidor responder antes de executar a suíte pós-reinício."],
                 ["17 semanas letivas", "Parcial / evidência limitada", "Comparar as semanas ISO documentadas com o calendário oficial e conversar com o professor sobre lacunas."],
-                ["Colaboração com estudante", "Pendente", "Realizar fork/PR/revisão/integrar com participante real."],
+                ["Colaboração com estudante", "Concluída via branch compartilhada; PR #1 aprovado e integrado", "Nenhuma pendência de colaboração identificada."],
                 ["Replicação MySQL", "Não configurada nem comprovada", "Confirmar se é requisito do enunciado final; se aplicável, implementar em ambiente apropriado."],
                 ["Enunciado oficial em arquivo", "Não localizado no projeto", "Anexar/consultar o documento oficial para confrontar a matriz de requisitos."],
             ],
@@ -820,10 +825,10 @@ def montar_conteudo():
         Spacer(1, 0.24 * cm),
         paragrafo("Conclusão", "H2GQS"),
         paragrafo(
-            "O sistema foi consolidado com responsabilidades separadas, persistência substituível e verificações reproduzíveis. Foram observados 33 testes padrão aprovados, 10,00/10 no PyLint dos módulos ativos, complexidade média A no RADON e aprovação dos hooks pre-commit. A integração MySQL real cobriu operações CRUD, análise pela interface e recuperação do registro após reinício do serviço."
+            "O sistema foi consolidado com responsabilidades separadas, persistência substituível, colaboração real aprovada e verificações reproduzíveis. Foram observados 36 testes padrão aprovados e 3 testes de integração ignorados, 10,00/10 no PyLint dos módulos ativos, complexidade média A no RADON e aprovação dos hooks pre-commit. A integração MySQL real cobriu operações CRUD, análise pela interface e recuperação do registro após reinício do serviço."
         ),
         chamada(
-            "O projeto não deve ser declarado 100% concluído: a comprovação das 17 semanas, a colaboração real, a aplicabilidade da replicação e o confronto com o enunciado oficial ainda não estão resolvidos por evidência disponível.",
+            "A colaboração foi concluída e integrada. Permanecem sem resolução documental a comprovação das 17 semanas letivas, a aplicabilidade da replicação e o confronto integral com o enunciado oficial.",
             "DECLARAÇÃO DE CONCLUSÃO",
         ),
         PageBreak(),
@@ -871,6 +876,7 @@ def montar_conteudo():
                 ["docs/evidencias/historico_17_semanas.txt", "Semanas ISO com commits comprovados e limite do calendário disponível."],
                 ["docs/evidencias/historico_repositorios.txt", "Hashes, datas, autorias e branches dos históricos locais consultados."],
                 ["docs/evidencias/publicacao_github.txt", "Visibilidade, branch padrão, branches publicadas e auditoria registrada."],
+                ["docs/evidencias/colaboracao_github.txt", "Autoria, aprovação, Pull Request, merge e validação local da colaboração."],
             ],
             [6.2 * cm, 10.8 * cm],
         ),

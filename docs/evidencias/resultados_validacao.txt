@@ -2,9 +2,13 @@ Data: 2026-11-30
 Python: 3.14.7
 
 pytest:
-36 items collected
-33 passed
+39 items collected
+36 passed
 3 skipped (MySQL integration is opt-in in the default suite)
+
+Validacao local apos integrar o PR #1 em 30/11/2026:
+36 passed, 3 skipped (39 collected), incluindo os tres novos casos de
+tests/test_pessoa.py.
 
 pylint modulos ativos:
 10.00/10
