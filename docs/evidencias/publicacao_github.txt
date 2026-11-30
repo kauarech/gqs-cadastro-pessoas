@@ -1,0 +1,12 @@
+Data: 2026-11-30
+
+Repositorio desejado: gqs-cadastro-pessoas
+Visibilidade escolhida: publico
+Conta informada pelo usuario: kauarech
+GitHub CLI: 2.106.0 instalado
+
+Estado da autenticacao: nao concluida
+Resultado: gh auth status informou que nao havia login em nenhum host.
+Nenhum remoto foi criado.
+Nenhum push foi executado.
+Nenhuma credencial foi solicitada ou registrada no repositorio.

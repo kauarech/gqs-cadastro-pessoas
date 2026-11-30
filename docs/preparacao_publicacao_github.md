@@ -23,3 +23,13 @@
 A execucao dos comandos `git remote add`, `git push` e a criacao do repositorio
 no GitHub dependem de sua autorizacao explicita. Nenhuma operacao remota foi
 executada nesta fase.
+
+## Tentativa realizada em 30/11/2026
+
+- GitHub CLI 2.106.0 instalado.
+- Foi solicitada autenticacao web para a conta kauarech.
+- O codigo E6CE-91DC foi fornecido.
+- A verificacao final do `gh auth status` informou que nao havia login
+  confirmado em nenhum host.
+- Portanto, nao foi criado o repositorio remoto `gqs-cadastro-pessoas`
+  e nenhum push foi executado.
