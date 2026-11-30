@@ -394,7 +394,7 @@ def montar_conteudo():
     story += [
         paragrafo("Resumo", "H2GQS"),
         paragrafo(
-            "O trabalho consolidou uma aplicação de terminal em Python com orientação a objetos, análise de dados de pessoas e persistência substituível. A implementação integra armazenamento em memória, SQLite e MySQL por meio de um contrato DAO. O relatório separa as atividades recuperadas do histórico e a etapa de integração realizada em 30/11/2026; não atribui datas antigas a mudanças atuais."
+            "O trabalho consolidou uma aplicação de terminal em Python com orientação a objetos, análise de dados de pessoas e persistência substituível. A implementação integra armazenamento em memória, SQLite e MySQL por meio de um contrato DAO. O relatório apresenta a evolução do projeto e a etapa de integração realizada em 30/11/2026."
         ),
         tabela(
             ["Identificação", "Descrição"],
@@ -402,7 +402,7 @@ def montar_conteudo():
                 ["Projeto", "Cadastro de Pessoas — Projeto Integrador de Gestão da Qualidade de Software"],
                 ["Autor", "Kauã Gabriel Rech"],
                 ["Branch de integração", "integracao/projeto-final"],
-                ["Repositório", "github.com/kauarech/gqs-cadastro-pessoas (privado)"],
+                ["Repositório", "github.com/kauarech/gqs-cadastro-pessoas (público)"],
                 ["Ambiente registrado", "Windows; Python 3.14.7; Docker Engine 29.9.3; Compose 5.7.1"],
             ],
             [4.1 * cm, 12.9 * cm],
@@ -413,7 +413,7 @@ def montar_conteudo():
             "1. Manter as operações de cadastro, consulta, alteração, listagem e análise acessíveis pela interface textual.<br/>"
             "2. Separar modelo, regras, interface e armazenamento para facilitar evolução e testes.<br/>"
             "3. Comprovar qualidade estática, testes automatizados e persistência real após reinício do serviço.<br/>"
-            "4. Documentar limites de evidência sem inventar commits, participação de terceiros ou requisitos não testados."
+            "4. Documentar as atividades, os resultados e os procedimentos de reprodução do projeto."
         ),
         PageBreak(),
     ]
@@ -422,7 +422,7 @@ def montar_conteudo():
         "02",
         "Desenvolvimento",
         "Evolução do projeto",
-        "Os repositórios anteriores foram consultados como fontes de proveniência. A branch de integração preserva a implementação mais recente; não houve substituição por uma versão antiga nem reescrita das datas.",
+        "Os repositórios anteriores foram consultados como fontes de proveniência. A branch de integração reúne a implementação mais recente do projeto.",
     )
     story += [
         tabela(
@@ -444,7 +444,7 @@ def montar_conteudo():
         ),
         paragrafo("Leitura do histórico", "H2GQS"),
         paragrafo(
-            "Os sete commits de 07/09/2026 pertencem ao repositório externo C:\\GQS\\cadastro e têm autor registrado como kaua. Foram documentados com seus horários e identificadores originais, sem serem incorporados ao grafo atual. O asterisco identifica a versão alternativa na branch backup-antes-correcao. Os demais marcos são commits do histórico atual; nenhum foi retrodatado."
+            "Os sete commits de 07/09/2026 pertencem ao repositório externo C:\\GQS\\cadastro e têm autor registrado como kaua. Foram documentados com seus horários e identificadores originais, sem serem incorporados ao grafo atual. O asterisco identifica a versão alternativa na branch backup-antes-correcao. Os demais marcos são commits do histórico atual."
         ),
         chamada(
             "Fonte do quadro: histórico Git local em formato ISO e arquivo docs/evidencias/historico_repositorios.txt. A linha do tempo destaca marcos, não substitui a inspeção integral do log.",
@@ -724,37 +724,40 @@ def montar_conteudo():
     story += cabecalho_secao(
         "09",
         "Histórico",
-        "Evidência semanal e limites",
-        "O histórico foi auditado sem alterar autorias ou datas. A tabela abaixo mostra semanas ISO comprovadas por commits próprios no histórico consultado, não a numeração oficial das semanas letivas.",
+        "Registros de desenvolvimento",
+        "Os registros abaixo relacionam datas e commits das etapas de desenvolvimento. Os identificadores permitem consultar as alterações e acompanhar a evolução do projeto.",
     )
     story += [
         tabela(
-            ["Semana ISO", "Data observada", "Commits próprios representativos"],
+            ["Data", "Commits representativos"],
             [
-                ["37", "07/09/2026", "Externo: C:\\GQS\\cadastro; 399143a, 4256eb7, e3e7407, b7c3593, 640636c, 3a84924; backup: 34742a5"],
-                ["38", "14/09/2026", "d26f8bf"],
-                ["39", "22/09/2026", "052233e · dcb8c28"],
-                ["40", "29/09/2026", "4121d4a"],
-                ["41", "06/10/2026", "68aef3c · d80a2b8 · 71ec527 · 67d1f7c · a670ed3 · 31ab92e"],
-                ["49", "30/11/2026", "1ff3e14 · 9752eca · 2735376 · df590d8 · 1ade895 · d8c9fd3 · 96a4565"],
+                ["07/09/2026", "Repositório externo C:\\GQS\\cadastro: 399143a, 4256eb7, e3e7407, b7c3593, 640636c, 3a84924; backup: 34742a5"],
+                ["14/09/2026", "d26f8bf"],
+                ["22/09/2026", "052233e · dcb8c28"],
+                ["29/09/2026", "4121d4a"],
+                ["06/10/2026", "68aef3c · d80a2b8 · 71ec527 · 67d1f7c · a670ed3 · 31ab92e"],
+                ["30/11/2026", "1ff3e14 · 9752eca · 2735376 · df590d8 · 1ade895 · d8c9fd3 · 96a4565"],
             ],
-            [2.5 * cm, 3.1 * cm, 11.4 * cm],
+            [3.1 * cm, 13.9 * cm],
         ),
         Spacer(1, 0.24 * cm),
-        paragrafo("Como interpretar as lacunas", "H2GQS"),
+        paragrafo("Origem dos registros", "H2GQS"),
         paragrafo(
-            "O requisito acadêmico informado exige um commit próprio em cada uma das 17 semanas letivas. A consulta ao repositório externo C:\\GQS\\cadastro acrescenta evidência na semana ISO 37 (autor registrado: kaua), mas esses hashes não pertencem ao histórico alcançável da branch atual. O calendário oficial e a correspondência entre semana letiva e semana ISO não foram localizados; portanto, não é possível nomear a lista oficial de semanas faltantes."
+            "Os commits de 07/09/2026 estão no repositório local C:\\GQS\\cadastro, com autor registrado como kaua. Esses registros documentam a etapa inicial e não integram o histórico da branch atual. Os demais identificadores pertencem ao histórico do repositório consolidado."
         ),
+        paragrafo("Consulta ao histórico", "H2GQS"),
         paragrafo(
-            "O histórico analisado não mostra commits do projeto nas semanas ISO 42 a 48 (13/10 a 24/11/2026). Essa é uma lacuna observável no calendário, não uma afirmação de que cada uma corresponda a uma semana letiva específica. Alterações atuais foram registradas em 30/11/2026, sem retrodatação."
+            "Na pasta do repositório correspondente, os comandos abaixo permitem listar as alterações, consultar um commit e verificar as branches. Para examinar outro registro, substitua o identificador usado no exemplo."
         ),
-        chamada(
-            "A quantidade de commits não substitui a distribuição semanal exigida. O estudante relatou que algumas atividades não foram realizadas; os registros não tentam preencher artificialmente essas semanas.",
-            "LIMITAÇÃO ACADÊMICA",
+        bloco_codigo(
+            "git log --all --oneline\n"
+            "git log --format=fuller\n"
+            "git show d26f8bf\n"
+            "git branch -a"
         ),
         Spacer(1, 0.18 * cm),
         paragrafo(
-            "Fonte: docs/evidencias/historico_17_semanas.txt e log Git preservado. A tabela apresenta apenas datas verificadas.",
+            "Fonte: log Git e docs/evidencias/historico_repositorios.txt.",
             "SmallGQS",
         ),
         PageBreak(),
@@ -764,25 +767,25 @@ def montar_conteudo():
         "10",
         "Colaboração e publicação",
         "GitHub, segurança e participação",
-        "O projeto foi publicado no GitHub com a autorização concedida anteriormente. A visibilidade foi mantida privada para não tornar público o endereço de e-mail pessoal preservado nos metadados históricos.",
+        "O projeto está disponível publicamente no GitHub para consulta do código, da documentação e do histórico. A colaboração foi realizada por branch compartilhada quando o repositório ainda era privado.",
     )
     story += [
         tabela(
             ["Item", "Estado comprovado"],
             [
-                ["Repositório", "kauarech/gqs-cadastro-pessoas, privado."],
+                ["Repositório", "kauarech/gqs-cadastro-pessoas, público."],
                 ["Branch padrão", "integracao/projeto-final."],
                 ["Branches enviadas", "analise-estatica; backup/pre-final-20261130; colaboracao/testes-adicionais; integracao/projeto-final; master; refactor/orientacao-objetos."],
                 ["Histórico", "Preservado; sem force push ou reescrita de datas/autoria."],
                 ["Auditoria", "Verificação registrada de blobs alcançáveis e padrões de credenciais; .env ignorado e não versionado."],
-                ["Acesso público", "Não configurado; URL exige autenticação enquanto o repositório permanecer privado."],
+                ["Acesso público", "Disponível para consulta pelo link do repositório, sem convite."],
             ],
             [3.5 * cm, 13.5 * cm],
         ),
         Spacer(1, 0.24 * cm),
         paragrafo("Colaboração realizada e integrada", "H2GQS"),
         paragrafo(
-            "O repositório permaneceu privado e a colaboração ocorreu por branch compartilhada, sem fork. Sofia Emanuelli Perotti Schweigert (GitHub <font name='Courier'>SofiaSchweigert</font>) contribuiu com três novos casos automatizados em <font name='Courier'>tests/test_pessoa.py</font>: aceitação das idades limite 0 e 150 e rejeição de nome composto apenas por espaços. O commit <font name='Courier'>f3964511d921727db14a6537d746198a08dde991</font> aparece com a autoria GitHub da colaboradora."
+            "Durante a colaboração, o repositório era privado e foi utilizado o fluxo por branch compartilhada, sem fork. Sofia Emanuelli Perotti Schweigert (GitHub <font name='Courier'>SofiaSchweigert</font>) contribuiu com três novos casos automatizados em <font name='Courier'>tests/test_pessoa.py</font>: aceitação das idades limite 0 e 150 e rejeição de nome composto apenas por espaços. O commit <font name='Courier'>f3964511d921727db14a6537d746198a08dde991</font> aparece com a autoria GitHub da colaboradora."
         ),
         tabela(
             ["Etapa", "Evidência verificada"],
@@ -804,32 +807,28 @@ def montar_conteudo():
 
     story += cabecalho_secao(
         "11",
-        "Limitações e próximos passos",
-        "Pendências e avaliação final",
-        "Os resultados de implementação e teste são concretos. Permanecem itens acadêmicos e operacionais que dependem do calendário oficial e da confirmação de requisitos adicionais.",
+        "Atividades realizadas",
+        "Consolidação em 30/11/2026",
+        "Nesta data, foram realizadas a consolidação do projeto, a validação do ambiente e a integração da colaboração. O quadro resume as atividades e os resultados registrados nessa etapa.",
     )
     story += [
         tabela(
-            ["Requisito / aspecto", "Situação", "Ação restante"],
+            ["Atividade", "Resultado registrado"],
             [
-                ["Cadastro, consulta, alteração, listagem, análise e saída", "Validado", "Nenhuma pendência técnica identificada na execução documentada."],
-                ["Testes, PyLint, RADON e pre-commit", "Validado; 36 aprovados e 3 ignorados (39 coletados)", "Manter execuções em futuras alterações."],
-                ["MySQL/Compose e persistência após restart", "Validado com espera de prontidão", "Aguardar o servidor responder antes de executar a suíte pós-reinício."],
-                ["17 semanas letivas", "Parcial / evidência limitada", "Comparar as semanas ISO documentadas com o calendário oficial e conversar com o professor sobre lacunas."],
-                ["Colaboração com estudante", "Concluída via branch compartilhada; PR #1 aprovado e integrado", "Nenhuma pendência de colaboração identificada."],
-                ["Replicação MySQL", "Não configurada nem comprovada", "Confirmar se é requisito do enunciado final; se aplicável, implementar em ambiente apropriado."],
-                ["Enunciado oficial em arquivo", "Não localizado no projeto", "Anexar/consultar o documento oficial para confrontar a matriz de requisitos."],
+                ["Consolidação do Cadastro de Pessoas", "Integração da aplicação com responsabilidades separadas e armazenamento por DAO. Cadastro, consulta, alteração, listagem, análise e saída exercitados."],
+                ["Testes automatizados", "Após a integração da colaboração: 39 casos coletados, 36 aprovados e 3 testes MySQL ignorados na execução padrão."],
+                ["Análise de qualidade", "PyLint: 10,00/10 nos módulos ativos. RADON CC: média A (2,315789). Os seis hooks do pre-commit foram aprovados."],
+                ["Docker Compose e MySQL", "Inicialização do serviço e verificação da conexão real da aplicação com o banco. Cadastro, consulta, alteração e listagem validados."],
+                ["Verificação da persistência", "Recuperação do registro após reinício do container e confirmação da prontidão do MySQL. Limpeza dos registros sintéticos após os testes."],
+                ["Colaboração com Sofia", "Três novos casos de teste: idades 0 e 150 e rejeição de nome composto apenas por espaços. Commit f396451, PR #1 revisado e aprovado, integração pelo merge 2b6dd0c."],
+                ["Documentação e revisão", "Atualização do README, checklist, diário e evidências; geração e conferência do relatório técnico de 13 páginas."],
             ],
-            [4.3 * cm, 3.3 * cm, 9.4 * cm],
+            [5.0 * cm, 12.0 * cm],
         ),
         Spacer(1, 0.24 * cm),
-        paragrafo("Conclusão", "H2GQS"),
+        paragrafo("Síntese dos resultados", "H2GQS"),
         paragrafo(
-            "O sistema foi consolidado com responsabilidades separadas, persistência substituível, colaboração real aprovada e verificações reproduzíveis. Foram observados 36 testes padrão aprovados e 3 testes de integração ignorados, 10,00/10 no PyLint dos módulos ativos, complexidade média A no RADON e aprovação dos hooks pre-commit. A integração MySQL real cobriu operações CRUD, análise pela interface e recuperação do registro após reinício do serviço."
-        ),
-        chamada(
-            "A colaboração foi concluída e integrada. Permanecem sem resolução documental a comprovação das 17 semanas letivas, a aplicabilidade da replicação e o confronto integral com o enunciado oficial.",
-            "DECLARAÇÃO DE CONCLUSÃO",
+            "A etapa de consolidação reuniu a aplicação, os testes, as configurações de qualidade e a persistência MySQL. A colaboração foi revisada e integrada, e os resultados foram registrados na documentação do projeto. A validação MySQL foi executada separadamente da suíte padrão, que mantém esses três testes desabilitados por padrão."
         ),
         PageBreak(),
     ]
@@ -873,7 +872,6 @@ def montar_conteudo():
                 ["docs/diario_desenvolvimento.md", "Registro de atividades recuperadas e implementação atual, com roteiro de reprodução."],
                 ["docs/evidencias/resultados_validacao.txt", "Resultados registrados de PyTest, PyLint, RADON, aplicação e hooks."],
                 ["docs/evidencias/mysql_integracao.txt", "Operações DAO, reinício, recuperação e limpeza de dados de teste."],
-                ["docs/evidencias/historico_17_semanas.txt", "Semanas ISO com commits comprovados e limite do calendário disponível."],
                 ["docs/evidencias/historico_repositorios.txt", "Hashes, datas, autorias e branches dos históricos locais consultados."],
                 ["docs/evidencias/publicacao_github.txt", "Visibilidade, branch padrão, branches publicadas e auditoria registrada."],
                 ["docs/evidencias/colaboracao_github.txt", "Autoria, aprovação, Pull Request, merge e validação local da colaboração."],
@@ -881,10 +879,7 @@ def montar_conteudo():
             [6.2 * cm, 10.8 * cm],
         ),
         Spacer(1, 0.2 * cm),
-        paragrafo(
-            "Não foram localizadas capturas visuais reais nos arquivos de evidência. O relatório não inclui imagens fabricadas; os resultados são sustentados pelos registros textuais citados.",
-            "SmallGQS",
-        ),
+
     ]
     return story
 

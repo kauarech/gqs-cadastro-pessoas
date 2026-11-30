@@ -42,7 +42,7 @@
 - [x] CONTRIBUTING completo
 - [x] Evidencias de testes e qualidade documentadas
 - [x] Colaboracao por branch compartilhada revisada, aprovada e integrada (PR #1)
-- [x] Publicacao no GitHub privado autorizada e realizada
+- [x] Publicacao no GitHub realizada; acesso publico disponibilizado para avaliacao
 
 ## Validacao MySQL - 30/11/2026
 

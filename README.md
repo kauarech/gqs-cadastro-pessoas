@@ -6,7 +6,7 @@
 - Disciplina: Gestao da Qualidade de Software
 - Estudante: Kaua Gabriel Rech
 - Branch principal de integracao: `integracao/projeto-final`
-- Repositorio GitHub privado: https://github.com/kauarech/gqs-cadastro-pessoas
+- Repositorio GitHub publico: https://github.com/kauarech/gqs-cadastro-pessoas
 
 ## Objetivo
 
@@ -183,7 +183,7 @@ ou volume foi removido.
 ## Colaboracao entre estudantes
 
 A colaboracao foi realizada pela branch compartilhada
-`colaboracao/testes-adicionais` (sem fork, pois o repositorio e privado).
+`colaboracao/testes-adicionais` (sem fork; o repositorio era privado naquela etapa).
 Sofia Emanuelli Perotti Schweigert (`SofiaSchweigert`) adicionou tres novos
 casos automatizados em `tests/test_pessoa.py`: aceita as idades limite 0 e 150
 e rejeita nome composto apenas por espacos.

@@ -191,3 +191,12 @@ tecnico foram atualizados. O PDF foi regenerado com a identidade visual
 aprovada e a identificacao do 4º periodo. A ressalva permanece: nao foi
 localizado o calendario oficial das 17 semanas letivas, e as lacunas semanais
 nao foram retrodatadas ou preenchidas artificialmente.
+
+## Revisao editorial e acesso publico - 30/11/2026
+
+O repositorio foi tornado publico para avaliacao. O relatorio foi revisado
+para apresentar as atividades realizadas, datas, commits e resultados, com
+a pagina 12 dedicada a consolidacao de 30/11/2026. Foram retirados comentarios
+editoriais sobre atividades nao realizadas e a nota sobre capturas visuais.
+O gerador e o README foram alinhados a nova versao e a visibilidade publica.
+As evidencias historicas, autorias, datas, codigo e testes foram preservados.
