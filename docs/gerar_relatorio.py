@@ -69,9 +69,11 @@ def gerar():
             styles["Normal"],
         ),
         Paragraph(
-            "Nao foi possivel iniciar o daemon Docker: a pipe "
-            "dockerDesktopLinuxEngine respondeu HTTP 500. Portanto, o container "
-            "MySQL e a persistencia apos reinicio nao possuem evidencia real.",
+            "docker compose config passou. O processador exposto ao Windows "
+            "reporta VMMonitorModeExtensions e SecondLevelAddressTranslation "
+            "indisponiveis; o Docker registra supportsVirtualization=false e a "
+            "pipe dockerDesktopLinuxEngine retorna HTTP 500. O container MySQL "
+            "e a persistencia apos reinicio nao possuem evidencia real.",
             styles["Normal"],
         ),
         Paragraph("6. Historico e limites", styles["Heading1"]),
@@ -90,9 +92,10 @@ def gerar():
         ),
         Paragraph("8. Publicacao", styles["Heading1"]),
         Paragraph(
-            "Nenhum remoto ou publicacao foi criado sem autorizacao. Antes da "
-            "publicacao, deve-se revisar e autorizar a criacao/configuracao no "
-            "GitHub da conta kauarech.",
+            "O usuario autorizou a publicacao. A auditoria nao encontrou "
+            "credenciais em 59 blobs historicos, mas os metadados preservados "
+            "incluem o e-mail pessoal do autor. Para evitar exposicao publica, "
+            "o usuario escolheu repositorio privado.",
             styles["Normal"],
         ),
         Paragraph("9. Reproducao", styles["Heading1"]),

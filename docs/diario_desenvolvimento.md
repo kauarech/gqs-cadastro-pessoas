@@ -71,6 +71,13 @@ CLI e o Compose foram instalados, mas o daemon Linux permaneceu indisponivel
 com resposta HTTP 500 da pipe `dockerDesktopLinuxEngine`. Por isso o Compose
 e o MySQL nao puderam ser iniciados nesta maquina.
 
+O Compose passou em `docker compose config`. O diagnostico do processador
+reportou `VMMonitorModeExtensions=False` e
+`SecondLevelAddressTranslationExtensions=False`; o proprio Docker Desktop
+registrou `supportsVirtualization=false`. Isto indica que a virtualizacao
+aninhada nao esta exposta ao Windows convidado. Nao foram alteradas protecoes
+do sistema nem removidos dados.
+
 ## Historico
 
 Nao foram alteradas datas nem autoria dos commits existentes. Novos commits

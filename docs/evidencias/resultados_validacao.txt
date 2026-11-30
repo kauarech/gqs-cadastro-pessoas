@@ -24,6 +24,11 @@ Hypervisor do Windows detectado.
 O daemon Docker continua indisponivel: request returned 500
 Internal Server Error para dockerDesktopLinuxEngine.
 Nao foi possivel iniciar o Compose nem o container MySQL nesta maquina.
+docker compose config: valido.
+Win32_Processor: VirtualizationFirmwareEnabled=True,
+VMMonitorModeExtensions=False, SecondLevelAddressTranslationExtensions=False.
+Docker Desktop registrou supportsVirtualization=false e "no virtualization available".
+Nenhum servico MySQL local foi encontrado.
 
 pre-commit:
 trailing-whitespace: passou

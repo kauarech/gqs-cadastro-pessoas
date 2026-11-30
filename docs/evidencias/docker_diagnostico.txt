@@ -1,0 +1,26 @@
+Data: 2026-11-30
+
+Docker Desktop: 4.100.1 instalado; estado reportado: stopped.
+Docker CLI: 29.9.3.
+Docker Compose: v5.7.1.
+Compose config: docker compose -f compose.yaml config passou.
+Engine: chamada a dockerDesktopLinuxEngine retorna HTTP 500.
+
+Windows:
+- VirtualMachinePlatform: habilitado.
+- Microsoft-Windows-Subsystem-Linux: habilitado.
+- HypervisorPresent: True.
+
+Processador exposto ao Windows:
+- AMD Ryzen 5 8500G w/ Radeon 740M Graphics.
+- VirtualizationFirmwareEnabled: True.
+- VMMonitorModeExtensions: False.
+- SecondLevelAddressTranslationExtensions: False.
+
+O log do Docker Desktop reportou supportsVirtualization=false e
+"no virtualization available". A VM atual nao expõe capacidades necessárias
+de virtualizacao aninhada; não foi desativada nenhuma protecao do Windows.
+
+Nenhum container, volume ou banco foi removido. Como o daemon nao iniciou,
+nao foi possivel enumerar containers pelo Docker nem provar MySQL ou persistencia
+apos reinicio.

@@ -127,7 +127,11 @@ Nota PyLint validada: 10.00/10. RADON validado: complexidade media A (2.303571).
 
 ## Docker e limite desta maquina
 
-Na data desta implementacao, o executavel `docker` nao estava disponivel no PATH e
-o Docker Desktop nao foi encontrado nos caminhos comuns. Por isso, o Compose foi
-configurado, mas o inicio real do MySQL nao pode ser comprovado neste ambiente.
+O Compose foi validado com `docker compose config`. O daemon Docker Desktop foi
+instalado, mas permanece parado e responde HTTP 500 pela pipe
+`dockerDesktopLinuxEngine`. O diagnostico local reporta `VMMonitorModeExtensions`
+e `SecondLevelAddressTranslationExtensions` como indisponiveis no processador
+exposto ao Windows, impedindo virtualizacao aninhada para o engine Linux.
+Nao foi possivel iniciar ou validar o container MySQL neste ambiente. Nenhum
+container, volume ou banco existente foi removido.
 Nao foram alterados ou removidos containers, volumes ou bancos existentes.
