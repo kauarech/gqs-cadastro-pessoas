@@ -27,7 +27,8 @@ os metadados preservados dos commits incluem o endereco pessoal de e-mail do
 autor. Para evitar sua exposicao publica sem reescrever o historico, o usuario
 escolheu a visibilidade **privada**.
 
-O remoto pode ser criado como privado e receber as branches existentes. Nao
+O remoto foi criado como privado em 30/11/2026 e recebeu todas as branches
+locais. `integracao/projeto-final` foi definida como branch padrao. Nao
 reescrever ou filtrar commits para remover os enderecos historicos.
 
 ## Verificacao realizada em 30/11/2026
@@ -36,6 +37,12 @@ reescrever ou filtrar commits para remover os enderecos historicos.
 - A autenticacao web foi concluida manualmente pelo usuario.
 - `gh auth status` confirmou a conta `kauarech`.
 - A verificacao inicial nao encontrou um repositorio com esse nome.
+- Repositorio criado: https://github.com/kauarech/gqs-cadastro-pessoas
+- Visibilidade no GitHub: privada.
+- Branches enviadas: `analise-estatica`, `backup/pre-final-20261130`,
+  `integracao/projeto-final`, `master` e `refactor/orientacao-objetos`.
+- Branch padrao confirmada: `integracao/projeto-final`.
+- Acesso anonimo/publico: nao habilitado por decisao de privacidade.
 
 ## Auditoria de historico
 

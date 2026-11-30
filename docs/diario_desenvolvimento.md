@@ -83,3 +83,11 @@ do sistema nem removidos dados.
 Nao foram alteradas datas nem autoria dos commits existentes. Novos commits
 deverao ser criados somente depois das alteracoes reais desta fase e registrados
 com mensagens convencionais.
+
+## Publicacao GitHub
+
+Em 30/11/2026, depois da auditoria de 69 blobs historicos, o repositorio
+`kauarech/gqs-cadastro-pessoas` foi criado como privado. Todas as cinco branches
+locais foram enviadas sem force push e `integracao/projeto-final` foi configurada
+como branch padrao. O repositorio nao e acessivel anonimamente, preservando o
+endereco de e-mail pessoal que permanece nos metadados historicos.

@@ -6,9 +6,20 @@ exposicao publica do e-mail pessoal preservado nos metadados dos commits)
 Conta informada pelo usuario: kauarech
 GitHub CLI: 2.106.0 instalado e autenticado
 gh auth status: confirmou login em github.com como kauarech
-Auditoria: 59 blobs unicos nas refs alcancaveis; nenhum padrao de token,
+Auditoria: 69 blobs unicos nas refs alcancaveis; nenhum padrao de token,
 senha, chave privada ou chave de acesso foi encontrado.
 Os metadados dos commits incluem o e-mail pessoal do autor.
 
-O remoto nao existia na verificacao inicial.
-Nenhuma credencial foi solicitada ou registrada no repositorio local.
+Repositorio criado: https://github.com/kauarech/gqs-cadastro-pessoas
+Visibilidade verificada: privada
+Branch padrao configurada: integracao/projeto-final
+Branches publicadas:
+- analise-estatica
+- backup/pre-final-20261130
+- integracao/projeto-final
+- master
+- refactor/orientacao-objetos
+
+O endereco nao e acessivel anonimamente; a visibilidade privada foi escolhida
+para manter o e-mail historico fora de acesso publico.
+Nenhuma credencial foi registrada nos arquivos do repositorio.

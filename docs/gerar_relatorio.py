@@ -95,7 +95,9 @@ def gerar():
             "O usuario autorizou a publicacao. A auditoria nao encontrou "
             "credenciais em 59 blobs historicos, mas os metadados preservados "
             "incluem o e-mail pessoal do autor. Para evitar exposicao publica, "
-            "o usuario escolheu repositorio privado.",
+            "o repositorio https://github.com/kauarech/gqs-cadastro-pessoas foi "
+            "criado como privado. Todas as cinco branches locais foram enviadas "
+            "e integracao/projeto-final foi definida como padrao.",
             styles["Normal"],
         ),
         Paragraph("9. Reproducao", styles["Heading1"]),

@@ -6,6 +6,7 @@
 - Disciplina: Gestao da Qualidade de Software
 - Estudante: Kaua Gabriel Rech
 - Branch principal de integracao: `integracao/projeto-final`
+- Repositorio GitHub privado: https://github.com/kauarech/gqs-cadastro-pessoas
 
 ## Objetivo
 
