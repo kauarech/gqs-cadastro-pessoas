@@ -93,7 +93,7 @@ def gerar():
         Paragraph("8. Publicacao", styles["Heading1"]),
         Paragraph(
             "O usuario autorizou a publicacao. A auditoria nao encontrou "
-            "credenciais em 59 blobs historicos, mas os metadados preservados "
+            "credenciais em 75 blobs historicos, mas os metadados preservados "
             "incluem o e-mail pessoal do autor. Para evitar exposicao publica, "
             "o repositorio https://github.com/kauarech/gqs-cadastro-pessoas foi "
             "criado como privado. Todas as cinco branches locais foram enviadas "

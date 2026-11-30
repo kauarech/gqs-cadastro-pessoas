@@ -6,7 +6,7 @@ exposicao publica do e-mail pessoal preservado nos metadados dos commits)
 Conta informada pelo usuario: kauarech
 GitHub CLI: 2.106.0 instalado e autenticado
 gh auth status: confirmou login em github.com como kauarech
-Auditoria: 69 blobs unicos nas refs alcancaveis; nenhum padrao de token,
+Auditoria final: 75 blobs unicos nas refs alcancaveis; nenhum padrao de token,
 senha, chave privada ou chave de acesso foi encontrado.
 Os metadados dos commits incluem o e-mail pessoal do autor.
 

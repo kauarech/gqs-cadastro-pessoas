@@ -46,7 +46,7 @@ reescrever ou filtrar commits para remover os enderecos historicos.
 
 ## Auditoria de historico
 
-Foram examinados 59 blobs unicos alcancaveis pelas branches para padroes de
+Na auditoria final foram examinados 75 blobs unicos alcancaveis pelas branches para padroes de
 tokens GitHub, chaves privadas, chaves AWS, tokens Slack e atribuicoes de
 credenciais. Nenhuma correspondencia foi encontrada. Os commits incluem o
 endereco de e-mail do autor em seus metadados; os commits e datas foram
